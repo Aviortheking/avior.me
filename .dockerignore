@@ -18,5 +18,16 @@ pnpm-debug.log*
 
 slicers/*
 
+# Tests and tooling
+tests/
+e2e/
+playwright/
+.github/
+
+# Local config
+.env
+.env.*
+!.env.example
+
 # Coverage
 coverage/

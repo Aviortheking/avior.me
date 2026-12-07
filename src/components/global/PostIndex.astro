@@ -1,0 +1,22 @@
+---
+import { formatDate, type Post } from 'lib/content'
+
+export interface Props {
+	posts: Array<Post>
+	class?: string
+}
+
+const { posts, class: className } = Astro.props
+---
+
+<div class:list={['post-index', className]}>
+	{posts.map((post) => (
+		<a href={`/blog/${post.id}`} class="post-row group">
+			<time class="post-row__date" datetime={post.data.date.toISOString()}>
+				{formatDate(post.data.date, { day: '2-digit', month: 'short', year: 'numeric' })}
+			</time>
+			<span class="post-row__title">{post.data.title}</span>
+			<span class="post-row__tags hidden md:block">{post.data.tags.slice(0, 2).join(' · ')}</span>
+		</a>
+	))}
+</div>

@@ -1,44 +1,96 @@
 ---
-title: "TCGdex, Explorez l'univers Pokémon JCC, une carte à la fois."
-description: TCGdex, l'API du Pokémon JCC (Jeux de Cartes à Collectionner), est une ressource inestimable pour les amateurs du célèbre jeu de cartes Pokémon. Explorez ses possibilités, et embarquez pour un voyage inoubliable dans l'univers Pokémon.
+title: "TCGdex, une API Pokémon utilisée tous les jours"
+category: "API open source"
+summary: "Une API open source de plus de 22 000 cartes Pokémon JCC, utilisée par des développeurs et des collectionneurs."
+outcome: "Une API utilisée jusqu’à 1,6 milliard de fois par mois en 2026, disponible en 14 langues et servie par 8 serveurs répartis sur 3 continents."
+description: "TCGdex est une API open source multilingue pour le Pokémon JCC : données de cartes, séries, images et SDK pour les développeurs."
 link:
-  href: https://tcgdex.fr
-image: ./og.png
+  href: https://tcgdex.net
+  rel: noreferrer noopener
+  text: Visiter TCGdex
+image: ./og-2026.webp
+cover: ./homepage-2026.webp
+coverAlt: "Page d’accueil de TCGdex"
 created: 2020-01-28
-updated: 2023-03-21
+updated: 2026-12-01
+role: "Conception et développement"
+hosting: "Avior · 8 serveurs sur 3 continents"
+year: "depuis 2020"
+stack:
+  - TypeScript
+  - Node.js
+  - GraphQL
+  - REST
+  - SDK
+  - nginx
+  - GeoDNS
+  - Load balancing
+featured: true
+order: 1
 ---
 
-![TCGdex Logo](./logo.svg)
+## Le contexte
 
-**TCGdex**, l'API du Pokémon JCC (Jeux de Cartes à Collectionner), est une ressource inestimable pour les amateurs du célèbre jeu de cartes Pokémon. Cette API, disponible en six langues (anglais, français, espagnol, portugais, italien, allemand), est un outil open source qui offre une gamme de fonctionnalités impressionnantes aux développeurs et aux fans.
+Les données du Pokémon JCC étaient éparpillées entre des sites communautaires, des bases incomplètes et des formats difficiles à exploiter. J’ai commencé TCGdex pour avoir une source unique : cartes, séries, illustrations, traductions et métadonnées.
 
-![TCGdex homepage](./homepage.png)
-*Image 1 : Page d'accueil du site TCGdex.fr*
+Le projet est open source. Il sert surtout à des développeurs qui construisent des outils, et parfois à des collectionneurs qui cherchent une carte précise.
 
-## Polyglotte et Inclusif
+## Mon rôle
 
-L'un des aspects les plus impressionnants de TCGdex est sa polyglotterie. L'API prend en charge six langues différentes, ce qui la rend accessible à une audience mondiale. Que vous soyez un développeur cherchant à intégrer TCGdex dans une application multilingue ou un joueur qui préfère consulter les données en sa langue maternelle, TCGdex vous couvre. (Anglais, Français, Espagnol, Italien, Portugais, Allemand)
+J’ai porté le projet de bout en bout : collecte et normalisation des données, modélisation, conception de l’API, développement des SDK, documentation et animation de la communauté.
 
-## Flexibilité Technique
+## Approche technique
 
-TCGdex offre une flexibilité technique exceptionnelle pour les développeurs. Il est accessible via trois méthodes principales :
+L’API existe en REST et en GraphQL, avec des SDK TypeScript et Kotlin. REST suffit pour la plupart des intégrations ; GraphQL évite de récupérer des champs inutiles.
 
-1. **API REST** : Les développeurs peuvent interagir avec TCGdex en utilisant des requêtes HTTP standard, ce qui permet une intégration fluide dans n'importe quelle application ou site web.
+La documentation complète, les SDK et les exemples sont disponibles sur [tcgdex.dev](https://tcgdex.dev).
 
-2. **GraphQL** : Pour ceux qui recherchent une approche plus précise et ciblée, TCGdex propose une interface GraphQL. Cela permet aux utilisateurs de spécifier exactement les données dont ils ont besoin, réduisant ainsi la surcharge d'informations inutiles.
+Les images existent en plusieurs formats. Le plus gros du travail a été de garder les données cohérentes alors que les sources n’ont ni les mêmes champs ni les mêmes conventions.
 
-3. **SDKs en Javascript/Typescript & Kotlin/Java** : Pour simplifier encore l'intégration, TCGdex offre des SDKs officiels pour les langages de programmation populaires tels que Javascript/Typescript et Kotlin/Java. Ces SDKs facilitent l'accès aux données de TCGdex et simplifient le processus de développement.
+![Documentation de l’API TCGdex](./api-2026.webp)
 
-## Formats d'Images Polyvalents
+## Infrastructure et montée en charge
 
-TCGdex ne se limite pas aux données textuelles. Pour une expérience visuelle enrichie, toutes les images de l'API sont disponibles dans plusieurs formats, notamment PNG, JPG et WebP. Que vous ayez besoin d'illustrations pour les cartes Pokémon ou d'images pour les différents éléments du jeu, TCGdex met à disposition une variété d'options pour répondre à vos besoins.
+TCGdex est un service. Il doit répondre quand le trafic monte, pas seulement quand tout va bien. L’infrastructure repose sur **8 serveurs répartis sur 3 continents**, avec un point d’entrée unique et une répartition géographique du trafic.
 
-![Exemple d'image de fouinar au format PNG](./furret.png)
+<div class="infra-grid">
+	<div class="infra-card">
+		<p class="infra-region">Amérique du Nord</p>
+		<p class="infra-place">Canada</p>
+	</div>
+	<div class="infra-card">
+		<p class="infra-region">Europe</p>
+		<p class="infra-place">France</p>
+	</div>
+	<div class="infra-card">
+		<p class="infra-region">Asie</p>
+		<p class="infra-place">Singapour</p>
+	</div>
+</div>
 
-## Conclusion
+Le trafic est dirigé vers la région la plus proche grâce au **GeoDNS**, puis réparti entre les serveurs par un **reverse proxy** et du **load balancing**. Les assets sont servis séparément de l’API, ce qui permet de scaler les deux parties indépendamment et d’absorber les pics sans dégrader les temps de réponse.
 
-TCGdex est bien plus qu'une simple API pour le Pokémon JCC. Avec son support multilingue, ses multiples méthodes d'accès, et ses ressources visuelles variées, c'est un outil puissant pour les développeurs et les fans de Pokémon du monde entier. Que vous souhaitiez créer une application, un site web ou simplement explorer les données du jeu, TCGdex est là pour vous.
+Côté hébergement et exploitation, Avior gère les serveurs au quotidien : déploiements, mises à jour, supervision, sauvegardes et diagnostic des incidents. Ce travail ne se voit pas, mais sans lui l’API ne tient pas.
 
-Que vous soyez un développeur créatif ou un joueur passionné, TCGdex vous offre un accès inégalé aux informations du Pokémon JCC. Explorez ses possibilités, et embarquez pour un voyage inoubliable dans l'univers Pokémon.
+## Résultat
 
-*Note : Les informations et les images proviennent de TCGdex. Pour en savoir plus et commencer à utiliser cette API, rendez-vous sur [tcgdex.dev](https://tcgdex.dev).*
+Entre janvier et novembre 2026, TCGdex a servi **près de 9 milliards de requêtes**, API et assets confondus. Le service dépasse le milliard de requêtes par mois depuis septembre 2026. L’API sert des développeurs indépendants, des bots et des applications autour du Pokémon JCC.
+
+## Trafic 2026
+
+| Mois | API | Assets | Total |
+| --- | ---: | ---: | ---: |
+| Janvier | 128 093 657 | 33 403 105 | 161 496 762 |
+| Février | 159 487 148 | 41 168 501 | 200 655 649 |
+| Mars | 403 181 985 | 69 470 268 | 472 652 253 |
+| Avril | 563 016 226 | 123 477 692 | 686 493 917 |
+| Mai | 678 513 524 | 93 837 860 | 772 351 384 |
+| Juin | 581 470 651 | 114 625 563 | 696 096 214 |
+| Juillet | 644 244 099 | 130 847 036 | 775 091 135 |
+| Août | 821 288 561 | 169 374 661 | 990 663 222 |
+| Septembre | 1 073 561 259 | 202 370 148 | 1 275 931 407 |
+| Octobre | 1 040 658 627 | 271 116 760 | 1 311 775 387 |
+| Novembre | 1 315 154 891 | 327 274 895 | 1 642 429 786 |
+| **Total janv.–nov.** | | | **8 985 637 116** |
+
+Ce que j’ai le plus appris sur TCGdex, c’est la maintenance. Les données changent, les sources cassent, et il faut que les clients ne s’en aperçoivent pas.

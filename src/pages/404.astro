@@ -1,25 +1,24 @@
 ---
 import Layout from 'layouts/Layout.astro'
-import I404 from 'assets/pages/404/404.svg'
-import I404Light from 'assets/pages/404/404.light.svg'
-import Button from 'components/global/Button.astro'
-import ButtonLink from 'components/global/ButtonLink.astro'
-import Picture from 'components/Picture.astro'
+import Container from 'components/global/Container.astro'
 ---
 
-<Layout>
-	<main class="container flex flex-col gap-24 justify-center items-center md:mt-6">
-		<h1 class="text-6xl text-center font-bold">404 La page recherché n'existe pas :(</h1>
-		<Picture src={I404Light} srcDark={I404} alt="404 error image" />
-		<div class="flex gap-6">
-			<ButtonLink href="/">Retour à la page d'accueil</ButtonLink>
-			<Button id="back_button">Retour à la page précédente</Button>
+<Layout title="Page introuvable · Avior" description="La page demandée n’existe pas ou a été déplacée." noindex>
+	<Container class="flex min-h-[72vh] flex-col justify-center py-20">
+		<p class="label">Erreur 404</p>
+		<p class="mt-4 text-[clamp(5rem,18vw,12rem)] font-light leading-[0.8] tracking-[-0.06em] text-accent">404</p>
+		<h1 class="heading-2 mt-6">Cette page n’existe pas</h1>
+		<p class="body-copy mt-4 max-w-md">
+			Le lien est peut-être obsolète, ou la page a été déplacée. Vous pouvez revenir à l’accueil ou repartir de la page précédente.
+		</p>
+		<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+			<a class="link" href="/">Retour à l’accueil</a>
+			<button id="back-button" type="button" class="link cursor-pointer">Page précédente</button>
 		</div>
-	</main>
+	</Container>
 </Layout>
 
 <script>
-	(document.querySelector('button.back_button') as HTMLButtonElement).addEventListener('click', () => {
-		history.back()
-	})
+	const backButton = document.getElementById('back-button')
+	backButton?.addEventListener('click', () => history.back())
 </script>

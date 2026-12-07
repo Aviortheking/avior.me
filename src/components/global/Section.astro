@@ -1,0 +1,13 @@
+---
+export interface Props {
+	id?: string
+	class?: string
+	tight?: boolean
+}
+
+const { id, class: className, tight = false } = Astro.props
+---
+
+<section id={id} class:list={[tight ? 'section-tight' : 'section', className]}>
+	<slot />
+</section>

@@ -1,23 +1,31 @@
 ---
-import Head, { type Props as HeadProps } from './Head.astro'
-
 import '@fontsource-variable/lexend'
+import '../styles/global.css'
+import Seo, { type Props as SeoProps } from 'components/Seo.astro'
 
-export interface Props extends HeadProps {}
+export interface Props extends SeoProps {}
+
+const themeScript = `
+(function () {
+	try {
+		var stored = localStorage.getItem('theme');
+		var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+		var dark = stored ? stored === 'dark' : prefersDark;
+		document.documentElement.classList.toggle('dark', dark);
+	} catch (error) {}
+})();
+`
 ---
 
-<!DOCTYPE html>
-<html lang="fr" prefix="og: https://ogp.me/ns#">
+<!doctype html>
+<html lang="fr">
 	<head>
-		<Head {...Astro.props} />
+		<Seo {...Astro.props} />
+		<script is:inline set:html={themeScript} />
+		<slot name="head" />
 	</head>
-	<body class="bg-blue-50 dark:bg-slate-950 text-slate-950 dark:text-blue-50">
+	<body>
+		<a class="skip-link" href="#contenu">Aller au contenu</a>
 		<slot />
 	</body>
 </html>
-
-<style is:global>
-	html {
-		font-weight: 350;
-	}
-</style>

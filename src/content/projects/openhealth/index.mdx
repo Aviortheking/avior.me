@@ -1,0 +1,61 @@
+---
+title: "OpenHealth, une app de santé open source qui garde vos données"
+category: "Application Android"
+summary: "Une application Android de suivi santé (pas, poids, eau, alimentation) qui garde les données sur l’appareil, sans compte ni tracking."
+outcome: "Une app open source en Kotlin, Material 3, avec une base alimentaire OpenFoodFacts et les graphiques de Dzeio Charts."
+description: "OpenHealth est une application Android open source de suivi santé : pas, poids, eau, alimentation, OpenFoodFacts, sans compte ni tracking."
+link:
+  href: https://github.com/dzeiocom/OpenHealth
+  rel: noreferrer noopener
+  text: Voir sur GitHub
+image: ./og.webp
+cover: ./cover.webp
+coverAlt: "Logo OpenHealth sur fond sombre"
+created: 2023-01-01
+updated: 2023-05-16
+role: "Conception et développement"
+year: "2023"
+stack:
+  - Kotlin
+  - Android
+  - Material 3
+  - Hilt
+  - Room
+  - OpenFoodFacts
+  - Dzeio Charts
+featured: false
+order: 5
+---
+
+## Le contexte
+
+Suivre sa santé sur son téléphone implique souvent de créer un compte, d’accepter du tracking et de confier ses données à un service tiers. **OpenHealth** fait l’inverse : pas de compte, pas de publicité, et les données restent sur l’appareil.
+
+L’application permet de consigner plusieurs types de mesures (poids, consommation d’eau, alimentation, pas) et de visualiser leur évolution dans le temps.
+
+## Ce que fait l’application
+
+- suivi du **poids**, de l’**eau**, de l’**alimentation** et des **pas** ;
+- recherche d’aliments via la base **OpenFoodFacts** ;
+- interface **Material 3**, avec un thème clair et sombre ;
+- notifications pour l’hydratation et le suivi des pas ;
+- aucune création de compte, aucune publicité, aucun tracking ;
+- permissions limitées à l’activité physique, à Internet et aux notifications.
+
+![Écran de suivi des pas d’OpenHealth](./screen.webp)
+
+## Approche technique
+
+L’application est développée en **Kotlin** avec les outils Android modernes : **Hilt** pour l’injection de dépendances, **Room** pour la persistance locale, la **navigation** avec Safe Args, et **Material 3** pour l’interface.
+
+La partie alimentaire s’appuie sur **OpenFoodFacts** pour éviter de maintenir une base de produits à la main. Les permissions sont demandées au moment où elles deviennent utiles, pas au premier lancement.
+
+## Les graphiques
+
+Les graphiques de suivi sont dessinés avec **[Dzeio Charts](/projets/charts)**, la bibliothèque Android que j’ai développée pour l’application. Elle gère les séries en barres et en lignes, les axes, les animations et les gestes de navigation.
+
+C’est en l’écrivant pour OpenHealth que je l’ai extraite en bibliothèque.
+
+## Résultat
+
+Ce projet m’a fait travailler sur toute la chaîne : modèle de données, permissions, interface et graphiques. La contrainte de départ, ne pas transformer un outil de santé en outil de collecte, a guidé pas mal de choix.

@@ -1,0 +1,22 @@
+---
+export interface Props {
+	eyebrow?: string
+	label?: string
+	title: string
+	description?: string
+	align?: 'left' | 'center'
+	class?: string
+}
+
+const { eyebrow, label, title, description, align = 'left', class: className } = Astro.props
+const kicker = label ?? eyebrow
+---
+
+<div class:list={['flex flex-col gap-6 md:flex-row md:items-end md:justify-between', className]}>
+	<div class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center']}>
+		{kicker && <p class="label">{kicker}</p>}
+		<h2 class:list={['heading-2', kicker && 'mt-3']}>{title}</h2>
+		{description && <p class:list={['body-copy mt-4', align === 'center' && 'mx-auto']}>{description}</p>}
+	</div>
+	<slot name="action" />
+</div>

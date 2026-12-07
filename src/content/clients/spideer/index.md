@@ -1,6 +1,7 @@
 ---
 title: Spideer.fr
 site: https://www.spideer.fr
+order: 3
 logo:
   src: ./spideer.png
 ---

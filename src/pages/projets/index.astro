@@ -1,23 +1,78 @@
 ---
-import { getCollection } from 'astro:content'
-import { Image } from 'astro:assets'
+import { ArrowUpRight } from '@lucide/astro'
 import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Section from 'components/global/Section.astro'
+import SectionHeading from 'components/global/SectionHeading.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
-const entries = await getCollection('projects')
+import PageHeader from 'components/global/PageHeader.astro'
+import ProjectIndex from 'components/global/ProjectIndex.astro'
+import ContactCTA from 'components/global/ContactCTA.astro'
+import { getProjects } from 'lib/content'
+import { otherProjects } from 'data/other-projects'
+
+const projects = await getProjects()
 ---
 
-<Layout title='pouet'>
-	<div class="container">
+<Layout
+	title="Projets · Avior"
+	description="Quelques projets : TCGdex, Studiomoto, FI3D, OpenHealth et Dzeio Charts."
+>
+	<Container class="pb-16">
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Projets' }]} />
-		<main class="grid grid-cols-3 gap-4">
-			{entries.map((it) => (
-				<a href={`/projets/${it.slug}`} class="flex flex-col gap-4">
-					{it.data.image && (
-						<Image src={it.data.image} alt="" />
-					)}
-					<p>{it.data.title}</p>
+
+		<PageHeader
+			label="Projets"
+			title="Ce que j’ai construit."
+			intro="Le besoin, ce que j’ai fait, ce que ça a changé. Les détails techniques sont là quand ils servent."
+		/>
+
+		<ProjectIndex projects={projects} />
+
+		<p class="mt-10 max-w-xl text-sm leading-6 text-ink-faint">
+			D’autres projets sont sous accord de confidentialité. Je peux en parler de vive voix.
+		</p>
+	</Container>
+
+	<Section id="autres-realisations" class="border-t border-line bg-surface-strong">
+		<Container>
+			<SectionHeading
+				eyebrow="Open source"
+				title="Autres réalisations"
+				description="Des outils et bibliothèques que je publie en open source, à côté des projets clients."
+			/>
+
+			<div class="mt-8 border-t border-line">
+				{otherProjects.map((project) => (
+					<a
+						href={project.href}
+						target="_blank"
+						rel="noreferrer noopener"
+						class="group grid gap-1 border-b border-line py-4 sm:grid-cols-[13rem_1fr_auto] sm:items-baseline sm:gap-6"
+					>
+						<span class="font-medium transition-colors duration-150 group-hover:text-accent">{project.name}</span>
+						<span class="text-sm leading-6 text-ink-soft">{project.description}</span>
+						<span class="text-xs text-ink-faint">{project.language}</span>
+					</a>
+				))}
+			</div>
+
+			<div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+				<a class="link inline-flex items-center gap-1" href="https://github.com/Aviortheking" target="_blank" rel="noreferrer noopener">
+					GitHub · Aviortheking
+					<ArrowUpRight class="size-3.5" aria-hidden="true" />
 				</a>
-			))}
-		</main>
-	</div>
+				<a class="link inline-flex items-center gap-1" href="https://github.com/dzeiocom" target="_blank" rel="noreferrer noopener">
+					GitHub · dzeiocom
+					<ArrowUpRight class="size-3.5" aria-hidden="true" />
+				</a>
+				<a class="link inline-flex items-center gap-1" href="https://github.com/tcgdex" target="_blank" rel="noreferrer noopener">
+					GitHub · TCGdex
+					<ArrowUpRight class="size-3.5" aria-hidden="true" />
+				</a>
+			</div>
+		</Container>
+	</Section>
+
+	<ContactCTA />
 </Layout>

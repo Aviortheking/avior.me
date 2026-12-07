@@ -1,27 +1,31 @@
 ---
-interface Props {
+export interface Props {
 	items: Array<{
 		text: string
 		href?: string | undefined
 	}>
 }
+
+const { items } = Astro.props
 ---
 
-<nav>
-	<ol vocab="https://schema.org/" typeof="BreadcrumbList" class="inline-flex items-center flex-wrap px-0 mb-4">
-		{Astro.props.items.map((el, index) => (
-			<li property="itemListElement" typeof="ListItem" class="inline-block px-0">
-				{index > 0 && (
-					<span class="text-gray-900 dark:text-gray-100 mx-4">/</span>
-				)}
-				{el.href ? (
-					<a class="text-gray-900 dark:text-gray-100 font-normal" href={el.href} property="item" typeof="WebPage">
-						<span property="name">{el.text}</span>
+<nav aria-label="Fil d’Ariane" class="py-6">
+	<ol
+		vocab="https://schema.org/"
+		typeof="BreadcrumbList"
+		class="flex flex-wrap items-center gap-2 text-xs text-ink-faint"
+	>
+		{items.map((item, index) => (
+			<li property="itemListElement" typeof="ListItem" class="inline-flex items-center gap-2">
+				{index > 0 && <span aria-hidden="true" class="text-line">/</span>}
+				{item.href ? (
+					<a class="transition-colors duration-150 hover:text-ink" href={item.href} property="item" typeof="WebPage">
+						<span property="name">{item.text}</span>
 					</a>
 				) : (
-					<span class="font-bold" property="name">{el.text}</span>
+					<span class="text-ink" property="name" aria-current="page">{item.text}</span>
 				)}
-				<meta property="position" content={index.toString()} />
+				<meta property="position" content={(index + 1).toString()} />
 			</li>
 		))}
 	</ol>

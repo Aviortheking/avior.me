@@ -1,0 +1,35 @@
+---
+title: "TCGdex : construire une API que les autres utilisent vraiment"
+description: "Retour sur les choix qui ont fait de TCGdex une API open source utilisée tous les jours : modélisation, documentation, SDK et maintenance."
+date: 2026-11-12
+updated: 2026-11-20
+cover: ../../projects/tcgdex/homepage-2026.webp
+coverAlt: "Page d’accueil de TCGdex"
+tags:
+  - TCGdex
+  - API
+  - Open source
+featured: true
+---
+
+## Une API, ce n’est pas que des endpoints
+
+Quand j’ai commencé TCGdex, je voulais surtout que les données soient propres. Au fil des retours, j’ai compris que l’interface comptait autant : des URLs qu’on devine, des réponses qui ne changent pas sans prévenir, une documentation qu’on peut lire sans ouvrir une issue.
+
+Une API qu’on abandonne après deux requêtes n’est pas une bonne API, même si elle est rapide.
+
+## Le modèle avant le code
+
+Cartes, séries, extensions, variantes, traductions : les données sont plus tordues qu’elles n’en ont l’air. J’ai passé du temps à définir des identifiants stables et des relations explicites. Les champs optionnels sont restés optionnels, plutôt que remplis avec des valeurs inventées.
+
+Ce travail ne se voit pas dans une démo. Il se voit quand une source change et que les clients ne cassent pas.
+
+## Documenter, encore
+
+Une API sans documentation finit dans un coin. J’ai écrit la doc et les SDK TypeScript et Kotlin assez tôt, parce que je les utilisais moi-même. Les formats d’images, REST et GraphQL répondent à des besoins différents ; je n’ai pas cherché à imposer une seule façon de faire.
+
+## La maintenance est le vrai projet
+
+La mise en ligne n’est que le début. Ensuite, les sources changent, le trafic augmente, les clients dépendent de vous. La supervision, les tests et les ruptures de compatibilité font partie du service.
+
+Aujourd’hui, TCGdex sert plus d’un milliard de requêtes par mois. Ça oblige à traiter la maintenance comme une partie du produit, pas comme une corvée après livraison.

@@ -1,13 +1,14 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
 import { getViteConfig } from 'astro/config'
-// import { configDefaults } from 'vitest/config'
 
 export default getViteConfig({
 	test: {
-		include: [
-			'./tests/**.ts'
-		]
-		/* for example, use global to avoid globals imports (describe, test, expect): */
-		// globals: true,
-	},
-});
+		include: ['./tests/**/*.test.ts'],
+		coverage: {
+			provider: 'v8',
+			include: ['src/lib/**/*.ts', 'src/data/**/*.ts'],
+			exclude: ['src/lib/content.ts'],
+			reporter: ['text', 'html']
+		}
+	}
+})

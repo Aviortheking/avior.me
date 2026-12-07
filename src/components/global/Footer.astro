@@ -1,25 +1,66 @@
 ---
-import { Mail, Phone } from 'lucide-astro'
-import { Linkedin, Github, Twitter } from 'simple-icons-astro'
+import Logo from './Logo.astro'
+import { legal, navigation, site, socials } from 'data/site'
+
 const year = new Date().getFullYear()
+const externalSocials = socials.filter((social) => social.external)
 ---
 
-<footer class="w-full flex flex-col bg-white dark:bg-gray-900 mt-32 p-16 gap-6">
-	<!-- <div>
-		<a href="/about"></a>
-	</div> -->
-	<div class="flex flex-row w-full justify-center gap-6 text-gray-500">
-		<a href="https://fr.linkedin.com/in/florian-bouillon" target="_blank noreferrer nofollow"><Linkedin /></a>
-		<a href="tel:+33672292683"><Phone /></a>
-		<a href="mailto:contact@avior.me"><Mail /></a>
-		<a href="https://twitter.com/aviortheking"><Twitter /></a>
-		<a href="https://github.com/aviortheking" target="_blank noreferrer nofollow"><Github /></a>
-	</div>
-	<div>
-		<p class="font-light text-center">
-			© {year} Florian BOUILLON. Le contenu de ce site est licensié sous <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer nofollow noopener">CC BY-SA 4.0</a>.
-			<br />
-			<a href="https://github.com/aviortheking/avior.me">Le code source du site est disponible ici.</a>
-		</p>
+<footer class="border-t border-line">
+	<div class="container-page py-12">
+		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+			<div class="max-w-xs">
+				<a href="/" class="inline-flex items-center" aria-label="Avior, retour à l’accueil">
+					<Logo class="h-5 w-auto" />
+				</a>
+				<p class="mt-4 text-sm leading-6 text-ink-soft">
+					Développeur indépendant à Nantes. Sites, applications métier et API.
+				</p>
+				<p class="mt-4 text-xs text-ink-faint">{site.location} · {site.timezone}</p>
+			</div>
+
+			<div>
+				<p class="label">Navigation</p>
+				<ul class="mt-4 space-y-2 text-sm">
+					{navigation.map((item) => (
+						<li>
+							<a class="text-ink-soft transition-colors duration-150 hover:text-ink" href={item.href}>
+								{item.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div>
+				<p class="label">Contact</p>
+				<ul class="mt-4 space-y-2 text-sm">
+					<li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>
+					<li><a class="link" href={site.phoneHref}>{site.phone}</a></li>
+				</ul>
+				<ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+					{externalSocials.map((social) => (
+						<li>
+							<a
+								href={social.href}
+								class="text-ink-soft transition-colors duration-150 hover:text-accent"
+								{...(social.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+							>
+								{social.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		<div class="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
+			<p>© {year} {site.author}</p>
+			<p class="flex flex-wrap gap-x-4 gap-y-1">
+				<a class="link" href={legal.licenseUrl} target="_blank" rel="noreferrer noopener">{legal.license}</a>
+				<a class="link" href={legal.sourceUrl} target="_blank" rel="noreferrer noopener">Code source</a>
+				<a class="link" href="/mentions-legales">Mentions légales</a>
+			</p>
+		</div>
 	</div>
 </footer>

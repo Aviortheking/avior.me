@@ -1,0 +1,176 @@
+---
+import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Section from 'components/global/Section.astro'
+import SectionHeading from 'components/global/SectionHeading.astro'
+import Breadcrumb from 'components/global/Breadcrumb.astro'
+import PageHeader from 'components/global/PageHeader.astro'
+import ClientLogo from 'components/global/ClientLogo.astro'
+import ContactCTA from 'components/global/ContactCTA.astro'
+import { getClients } from 'lib/content'
+import { skillGroups, timeline, values } from 'data/about'
+import { site, socials } from 'data/site'
+
+const clients = await getClients()
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: site.author,
+	alternateName: site.name,
+	url: `${site.url}/about`,
+	email: site.email,
+	telephone: site.phone,
+	jobTitle: 'Développeur full stack indépendant',
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Nantes',
+		addressRegion: 'Pays de la Loire',
+		addressCountry: 'FR'
+	},
+	sameAs: socials.filter((social) => social.external).map((social) => social.href)
+}
+---
+
+<Layout
+	title="Avior · À propos de Florian Bouillon"
+	description="Parcours, projets et façon de travailler de Florian Bouillon, développeur indépendant à Nantes."
+	jsonLd={jsonLd}
+>
+	<Container>
+		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'À propos' }]} />
+
+		<PageHeader
+			label="À propos"
+			title="Florian Bouillon"
+			intro="Développeur indépendant, basé près de Nantes. Je conçois des applications, des API et des sites. Je reste aussi après la mise en ligne."
+		/>
+	</Container>
+
+	<section class="pb-16">
+		<Container>
+			<div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+				<div>
+					<p class="body-copy">
+						J’ai commencé à programmer en 2015, et à en vivre en 2019. Depuis, je partage mon temps entre Avior et Aptatio, où je suis
+						responsable du développement logiciel. Côté Avior, TCGdex, Studiomoto et FI3D sont les projets qui ont le plus compté.
+					</p>
+					<p class="body-copy mt-4">
+						Je préfère passer du temps à comprendre le besoin plutôt qu’à empiler des outils. La bonne réponse est souvent plus simple que
+						prévu : moins de dépendances, moins de couches, un modèle de données clair.
+					</p>
+					<p class="body-copy mt-4">
+						J’aime aussi les projets qui doivent tenir la charge. TCGdex tourne sur 8 serveurs au Canada, en France et à Singapour, avec
+						GeoDNS, reverse proxy et load balancing.
+					</p>
+					<p class="body-copy mt-4">
+						Le reste, c’est du travail régulier : des points, du code lisible, des choix expliqués. Et assez d’honnêteté pour dire quand
+						quelque chose ne vaut pas le coup.
+					</p>
+					<div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+						<a class="link" href="/contact">Raconter votre projet</a>
+						<a class="link" href="/projets">Voir les projets</a>
+					</div>
+				</div>
+
+				<dl class="border-t border-line text-sm">
+					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
+						<dt class="text-ink-faint">Basé à</dt>
+						<dd>Nantes et alentours</dd>
+					</div>
+					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
+						<dt class="text-ink-faint">Activité</dt>
+						<dd>Indépendant depuis 2019</dd>
+					</div>
+					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
+						<dt class="text-ink-faint">Disponibilité</dt>
+						<dd>Nouveaux projets</dd>
+					</div>
+					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
+						<dt class="text-ink-faint">Contact</dt>
+						<dd><a class="link break-all" href={`mailto:${site.email}`}>{site.email}</a></dd>
+					</div>
+				</dl>
+			</div>
+		</Container>
+	</section>
+
+	<Section class="border-y border-line bg-surface-strong">
+		<Container>
+			<SectionHeading
+				eyebrow="Approche"
+				title="Trois principes"
+				description="Ils ne changent pas selon la taille du projet."
+			/>
+
+			<div class="mt-8 border-t border-line">
+				{values.map((value) => (
+					<div class="grid gap-2 border-b border-line py-5 sm:grid-cols-[13rem_1fr] sm:gap-8">
+						<p class="text-sm font-medium">{value.title}</p>
+						<p class="text-sm leading-6 text-ink-soft">{value.description}</p>
+					</div>
+				))}
+			</div>
+		</Container>
+	</Section>
+
+	<Section>
+		<Container>
+			<div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+				<div>
+					<p class="label">Parcours</p>
+					<h2 class="heading-2 mt-3">Quelques repères</h2>
+					<p class="body-copy mt-4">
+						Les projets qui ont le plus compté depuis 2019. Pas une liste exhaustive.
+					</p>
+
+					<dl class="mt-8 border-t border-line">
+						{skillGroups.map((group) => (
+							<div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
+								<dt class="text-xs text-ink-faint">{group.label}</dt>
+								<dd class="text-sm leading-6 text-ink-soft">{group.items.join(' · ')}</dd>
+							</div>
+						))}
+					</dl>
+
+					<p class="mt-6">
+						<a class="link text-sm" href="/projets#autres-realisations">Voir les projets open source</a>
+					</p>
+				</div>
+
+				<ol class="border-t border-line">
+					{timeline.map((entry) => (
+						<li class="grid gap-2 border-b border-line py-6 sm:grid-cols-[8rem_1fr] sm:gap-8">
+							<p class="text-xs text-ink-faint">{entry.period}</p>
+							<div>
+								<h3 class="text-base font-medium">{entry.title}</h3>
+								{entry.subtitle && <p class="mt-0.5 text-xs text-ink-faint">{entry.subtitle}</p>}
+								<p class="mt-2 text-sm leading-6 text-ink-soft">{entry.description}</p>
+								{entry.highlights && (
+									<p class="mt-2 text-xs text-ink-faint">{entry.highlights.join(' · ')}</p>
+								)}
+							</div>
+						</li>
+					))}
+				</ol>
+			</div>
+		</Container>
+	</Section>
+
+	<Section class="border-t border-line">
+		<Container>
+			<SectionHeading
+				eyebrow="Clients"
+				title="Quelques clients"
+				description="Des missions ponctuelles ou sur plusieurs années."
+			/>
+			<div class="mt-8 grid gap-x-10 border-t border-line sm:grid-cols-3">
+				{clients.map((client) => (
+					<ClientLogo client={client} />
+				))}
+			</div>
+		</Container>
+	</Section>
+
+	<ContactCTA />
+</Layout>

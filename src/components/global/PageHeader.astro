@@ -1,0 +1,17 @@
+---
+export interface Props {
+	label?: string
+	title: string
+	intro?: string
+	class?: string
+}
+
+const { label, title, intro, class: className } = Astro.props
+---
+
+<header class:list={['pb-12 sm:pb-16', className]}>
+	{label && <p class="label">{label}</p>}
+	<h1 class:list={['page-title', label && 'mt-4']}>{title}</h1>
+	{intro && <p class="body-copy mt-6 max-w-2xl text-lg">{intro}</p>}
+	<slot />
+</header>

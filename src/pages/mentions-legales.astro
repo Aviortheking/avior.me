@@ -1,0 +1,64 @@
+---
+import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Breadcrumb from 'components/global/Breadcrumb.astro'
+import { site } from 'data/site'
+---
+
+<Layout
+	title="Mentions légales · Avior"
+	description="Mentions légales, hébergement et traitement des données personnelles du site avior.me."
+>
+	<Container>
+		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Mentions légales' }]} />
+
+		<article class="prose-article mx-auto max-w-3xl pb-20">
+			<h1>Mentions légales</h1>
+
+			<h2>Éditeur du site</h2>
+			<p>
+				Le site <strong>avior.me</strong> est édité par <strong>{site.author}</strong>, entrepreneur individuel exerçant sous le nom
+				commercial <strong>Avior</strong>.
+			</p>
+			<ul>
+				<li>Adresse : {site.location}</li>
+				<li>E-mail : <a href={`mailto:${site.email}`}>{site.email}</a></li>
+				<li>Téléphone : <a href={site.phoneHref}>{site.phone}</a></li>
+				<li>Responsable de la publication : {site.author}</li>
+			</ul>
+
+			<h2>Hébergement</h2>
+			<p>
+				Le site est hébergé sur une infrastructure dédiée. Les coordonnées complètes de l’hébergeur peuvent être obtenues sur demande à
+				<a href={`mailto:${site.email}`}>{site.email}</a>.
+			</p>
+
+			<h2>Propriété intellectuelle</h2>
+			<p>
+				Les textes, images et éléments graphiques de ce site sont la propriété de {site.author}, sauf mention contraire. Le contenu est
+				diffusé sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer noopener">CC BY-SA 4.0</a>.
+				Le code source du site est disponible sur <a href="https://github.com/aviortheking/avior.me" target="_blank" rel="noreferrer noopener">GitHub</a>.
+			</p>
+
+			<h2>Données personnelles</h2>
+			<p>
+				Ce site ne propose pas de formulaire de contact et ne dépose pas de cookie publicitaire ou de suivi. Les échanges par e-mail ou par
+				téléphone sont utilisés uniquement pour répondre à votre demande.
+			</p>
+			<p>
+				La mesure d’audience est réalisée avec <strong>Plausible Analytics</strong>, une solution sans cookie qui ne collecte pas de données
+				personnelles et ne suit pas les visiteurs individuellement. Les données agrégées sont hébergées dans l’Union européenne.
+			</p>
+			<p>
+				Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression des données vous concernant en écrivant à
+				<a href={`mailto:${site.email}`}>{site.email}</a>.
+			</p>
+
+			<h2>Contact</h2>
+			<p>
+				Pour toute question relative au site ou à son contenu, vous pouvez écrire à
+				<a href={`mailto:${site.email}`}>{site.email}</a>.
+			</p>
+		</article>
+	</Container>
+</Layout>

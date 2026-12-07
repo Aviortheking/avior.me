@@ -1,40 +1,37 @@
 {
-	"name": "@dzeio/template",
+	"name": "avior.me",
 	"type": "module",
 	"private": true,
+	"version": "2.0.0",
 	"scripts": {
 		"dev": "astro dev",
-		"start": "node ./dist/server/entry.mjs",
+		"start": "astro preview",
+		"preview": "astro preview",
 		"build": "astro build",
-		"check": "npm run check:astro && npm run check:typescript",
-		"check:astro": "astro check",
-		"check:typescript": "tsc --noEmit",
+		"check": "astro check",
 		"test": "npm run test:unit && npm run test:e2e",
 		"test:unit": "vitest --coverage --run",
-		"test:e2e": "playwright test",
+		"test:e2e": "npm run build && playwright test",
+		"test:e2e:ui": "npm run build && playwright test --ui",
 		"install:test": "playwright install --with-deps"
 	},
 	"dependencies": {
-		"@astrojs/mdx": "^1.1.0",
-		"@astrojs/tailwind": "^5",
-		"@dzeio/logger": "^3",
-		"@dzeio/object-util": "^1",
-		"@dzeio/url-manager": "^1",
-		"@fontsource-variable/lexend": "^5.1.1",
-		"@tailwindcss/typography": "^0.5.10",
-		"astro": "^3",
-		"astro-seo": "^0.8.0",
-		"easy-sitemap": "^1.2.0",
-		"lucide-astro": "^0",
-		"simple-icons-astro": "^9.16.0",
-		"tailwindcss": "^3"
+		"@astrojs/mdx": "^8.1.6",
+		"@astrojs/rss": "^4.0.20",
+		"@astrojs/sitemap": "^3.7.7",
+		"@fontsource-variable/lexend": "^5.3.1",
+		"@lucide/astro": "^1.88.0",
+		"astro": "^7.4.14"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.2.0",
-		"@playwright/test": "^1",
-		"@types/node": "^20",
-		"@vitest/coverage-v8": "^0",
-		"typescript": "^5.2.2",
-		"vitest": "^0"
+		"@astrojs/check": "^0.9.12",
+		"@playwright/test": "^1.65.2",
+		"@tailwindcss/typography": "^0.5.20",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^24.10.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
 	}
 }

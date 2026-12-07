@@ -1,0 +1,41 @@
+---
+import { Moon, Sun } from '@lucide/astro'
+---
+
+<button
+	id="theme-toggle"
+	type="button"
+	class="inline-flex size-9 items-center justify-center text-ink-soft transition-colors duration-150 hover:text-ink"
+	aria-label="Changer de thème"
+	aria-pressed="false"
+	title="Changer de thème"
+>
+	<Sun class="size-4 dark:hidden" aria-hidden="true" />
+	<Moon class="hidden size-4 dark:block" aria-hidden="true" />
+</button>
+
+<script>
+	const button = document.getElementById('theme-toggle')
+	const root = document.documentElement
+
+	if (button) {
+		const sync = () => {
+			const isDark = root.classList.contains('dark')
+			button.setAttribute('aria-pressed', String(isDark))
+			button.setAttribute('title', isDark ? 'Passer en thème clair' : 'Passer en thème sombre')
+		}
+
+		sync()
+
+		button.addEventListener('click', () => {
+			const isDark = !root.classList.contains('dark')
+			root.classList.toggle('dark', isDark)
+			try {
+				localStorage.setItem('theme', isDark ? 'dark' : 'light')
+			} catch {
+				// storage can be unavailable in private mode
+			}
+			sync()
+		})
+	}
+</script>

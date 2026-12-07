@@ -1,0 +1,38 @@
+---
+title: "Ce que FI3D m’a appris sur les données"
+description: "Collecter, normaliser et comparer des données multi-sources : les leçons d’un agrégateur de filaments 3D."
+date: 2026-10-03
+cover: ../../projects/fi3d/products.png
+coverAlt: "Catalogue de filaments sur FI3D"
+tags:
+  - FI3D
+  - Données
+  - Scraping
+---
+
+## Le plus dur n’est pas de scraper
+
+FI3D agrège des filaments pour l’impression 3D. Sur le papier, il suffit de récupérer des fiches produits et de les afficher. En vrai, le problème arrive après : deux fiches décrivent le même matériau avec des unités, des mots et des niveaux de détail différents.
+
+Sans normalisation, on obtient un catalogue bruyant. Pas un outil.
+
+## La première version était trop permissive
+
+J’ai laissé le modèle de données accepter un peu tout. Résultat : des doublons, des valeurs incohérentes et des filtres qui ne marchaient pas. La correction a demandé plus de travail que la collecte initiale.
+
+Ce qui a aidé :
+
+- des champs canoniques pour les matériaux, diamètres, couleurs et marques ;
+- une séparation entre les valeurs certaines et les valeurs déduites ;
+- la source et la date de collecte pour chaque fiche ;
+- des règles de fusion explicites.
+
+## Mesurer la qualité
+
+Un agrégateur se dégrade sans bruit. J’ai ajouté des vérifications sur les champs critiques, des alertes quand les volumes changent trop, et des outils pour corriger les fiches. C’est moins visible qu’une nouvelle fonctionnalité, mais c’est ce qui évite de publier n’importe quoi.
+
+## Afficher moins
+
+On veut souvent montrer toutes les données disponibles. L’utilisateur, lui, veut répondre à une question : quel filament correspond à mon besoin ? La recherche, les filtres et la comparaison ont été construits autour de cette question, pas autour de la structure de la base.
+
+Au final, FI3D est moins un site qu’un travail sur les données. La valeur est dans la normalisation, la fraîcheur et la confiance qu’on peut avoir dans les fiches.

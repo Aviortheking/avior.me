@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets'
+import { ArrowUpRight } from '@lucide/astro'
+import type { Project } from 'lib/content'
+
+export interface Props {
+	projects: Array<Project>
+	class?: string
+}
+
+const { projects, class: className } = Astro.props
+const hasSpotlight = projects.length % 2 === 1
+---
+
+<div class:list={['project-grid', className]}>
+	{projects.map((project, index) => {
+		const { title, category, summary, year, role, cover, coverAlt } = project.data
+		const featured = hasSpotlight && index === 0
+
+		return (
+			<a
+				href={`/projets/${project.id}`}
+				class:list={['project-card group', featured && 'project-card--featured']}
+				data-project-row
+			>
+				<span class="project-card__media">
+					<Image
+						src={cover}
+						alt={coverAlt ?? title}
+						widths={featured ? [640, 960, 1280, 1600] : [480, 720, 960]}
+						sizes={featured ? '(min-width: 1024px) 1100px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
+						loading={featured ? 'eager' : 'lazy'}
+					/>
+				</span>
+
+				<span class="flex flex-col gap-2">
+					{category && <span class="text-xs font-medium text-accent">{category}</span>}
+					<span class="project-card__title">{title}</span>
+					<span class="project-card__summary">{summary}</span>
+				</span>
+
+				<span class="project-card__footer">
+					<span>{role} · {year}</span>
+					<span class="project-card__more">
+						Voir le projet
+						<ArrowUpRight class="size-3.5" aria-hidden="true" />
+					</span>
+				</span>
+			</a>
+		)
+	})}
+</div>

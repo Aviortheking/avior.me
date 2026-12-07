@@ -1,0 +1,44 @@
+---
+import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Breadcrumb from 'components/global/Breadcrumb.astro'
+import PageHeader from 'components/global/PageHeader.astro'
+import PostIndex from 'components/global/PostIndex.astro'
+import { collectTags, getPosts, tagSlug } from 'lib/content'
+
+export async function getStaticPaths() {
+	const posts = await getPosts()
+	const tags = collectTags(posts)
+	return tags.map((tag) => ({
+		params: { tag: tag.slug },
+		props: {
+			label: tag.label,
+			posts: posts.filter((post) => post.data.tags.some((item) => tagSlug(item) === tag.slug))
+		}
+	}))
+}
+
+const { label, posts } = Astro.props
+---
+
+<Layout title={`${label} · Articles · Avior`} description={`Articles du blog Avior autour du thème ${label}.`}>
+	<Container>
+		<Breadcrumb
+			items={[
+				{ text: 'Accueil', href: '/' },
+				{ text: 'Blog', href: '/blog' },
+				{ text: label }
+			]}
+		/>
+
+		<PageHeader
+			label="Thème"
+			title={label}
+			intro={`${posts.length} article${posts.length > 1 ? 's' : ''} sur ce thème.`}
+		>
+			<a class="mt-5 inline-block text-sm text-accent hover:underline" href="/blog">← Tous les articles</a>
+		</PageHeader>
+
+		<PostIndex posts={posts} />
+	</Container>
+</Layout>

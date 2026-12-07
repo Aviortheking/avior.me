@@ -1,0 +1,63 @@
+---
+title: "Dzeio Charts, des graphiques Android sans dépendance lourde"
+category: "Bibliothèque Android"
+summary: "Une bibliothèque Kotlin pour dessiner des graphiques en barres et en lignes dans une application Android, utilisée par OpenHealth."
+outcome: "Publiée sur JitPack et open source, utilisée par OpenHealth pour les graphiques de son application de suivi santé."
+description: "Dzeio Charts est une bibliothèque Android en Kotlin pour afficher des graphiques en barres et en lignes : séries, axes, animations, scroll et zoom."
+link:
+  href: https://github.com/dzeiocom/charts
+  rel: noreferrer noopener
+  text: Voir sur GitHub
+image: ./og.webp
+cover: ./cover.webp
+coverAlt: "Graphique en barres de suivi de pas généré par Dzeio Charts"
+created: 2022-08-22
+updated: 2026-03-11
+role: "Conception et développement"
+year: "depuis 2022"
+stack:
+  - Kotlin
+  - Android
+  - Canvas
+  - Gradle
+  - JitPack
+  - Material 3
+featured: false
+order: 4
+---
+
+## Le contexte
+
+J’ai commencé Dzeio Charts pour OpenHealth. Les bibliothèques existantes faisaient plus de choses que nécessaire, et je voulais un composant que je puisse lire et modifier en entier.
+
+Dzeio Charts est une `View` Android qui dessine sur un `Canvas`. On ajoute le composant au layout, on crée une série, on remplit des points. Il n’y a pas de moteur externe à apprendre.
+
+## Ce que fait la bibliothèque
+
+- des séries en **lignes** et en **barres** ;
+- plusieurs séries sur le même graphique, en mode simple ou groupé ;
+- des axes X et Y configurables, avec l’axe Y à gauche ou à droite ;
+- des animations à l’apparition, du scroll horizontal et du zoom tactile ;
+- des annotations, des valeurs formatées, des lignes pointillées, des points et des barres arrondies ;
+- des styles entièrement personnalisables via les `Paint` Android ;
+- une installation via JitPack : `com.dzeio:charts:1.0.0`.
+
+## Approche technique
+
+Le cœur du projet est un `ChartView`, une `View` Android qui dessine directement sur un `Canvas`. Les séries héritent d’une base commune et se chargent du tracé ; les axes calculent les positions ; un composant dédié gère le scroll et le pinch-to-zoom ; un autre anime les valeurs ; les annotations affichent les informations au toucher.
+
+Cette approche garde la bibliothèque petite et lisible. Elle permet aussi de contrôler chaque détail visuel : couleurs, épaisseur de trait, rayons des barres, format des valeurs, position des axes.
+
+L’application d’exemple montre un cas concret : un suivi de pas avec un objectif quotidien. Les barres changent de couleur selon que l’objectif est atteint ou non, et les couleurs Material 3 sont appliquées via un helper.
+
+![Application d’exemple : suivi de pas et objectif quotidien](./usage.webp)
+
+## Résultat
+
+La bibliothèque est open source, publiée sur JitPack, avec une application d’exemple. On peut ajouter un graphique en quelques lignes, puis régler le rendu sans dépendre d’un moteur externe.
+
+J’ai surtout appris le dessin sur `Canvas` et la gestion des gestes. Le reste est surtout du réglage.
+
+## Utilisée par OpenHealth
+
+La bibliothèque équipe [OpenHealth](/projets/openhealth), mon application Android de suivi santé open source. C’est notamment pour afficher les graphiques de pas et de mesures que le composant a été extrait en bibliothèque.

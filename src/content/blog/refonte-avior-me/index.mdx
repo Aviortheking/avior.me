@@ -1,0 +1,39 @@
+---
+title: "Refonte d’avior.me : pourquoi Astro en 2026"
+description: "Les choix derrière la refonte du site : site statique, Tailwind, accessibilité, performance et simplicité de maintenance."
+date: 2026-12-07
+tags:
+  - Astro
+  - Web
+  - Performance
+---
+
+## Un site vitrine peut rester statique
+
+Ce site n’a ni compte utilisateur, ni base de données, ni contenu calculé à chaque visite. Le générer une fois au build suffit. Ça enlève un serveur applicatif, une surface d’attaque et pas mal de temps d’attente.
+
+Astro fait ça bien : les pages sortent en HTML, le JavaScript client se limite à ce qui sert vraiment, et les composants restent simples à écrire.
+
+## Tailwind 4, mais pas partout
+
+J’utilise Tailwind pour la mise en page et les états, avec quelques variables pour les couleurs, la typo et les espacements. Les composants répétés (boutons, cartes, tags) ont leurs propres classes. Ça évite de recopier les mêmes chaînes de classes et de se retrouver avec un fichier impossible à relire.
+
+Le but n’était pas de faire un site spectaculaire. Je voulais un site lisible, rapide, et que je puisse modifier dans six mois sans tout casser.
+
+## Les détails qui changent l’usage
+
+Quelques choix faits dès le départ :
+
+- un lien d’évitement et des focus visibles ;
+- un thème sombre sans flash au chargement ;
+- des images dimensionnées et converties au build ;
+- des animations coupées si `prefers-reduced-motion` est actif ;
+- un flux RSS et des métadonnées correctes.
+
+Ce ne sont pas des options ajoutées à la fin. Ça fait partie de la structure.
+
+## Le contenu a pris plus de temps que le code
+
+La partie technique était la plus simple. Réécrire les pages, trier les projets et clarifier l’offre a demandé plus d’allers-retours. Un site peut être rapide et mal raconter ce qu’on fait ; dans ce cas, il ne sert pas à grand-chose.
+
+Aujourd’hui, le site doit répondre à trois questions : qui je suis, ce que je fais, comment me contacter. Le reste, c’est du confort.

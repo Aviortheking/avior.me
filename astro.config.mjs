@@ -1,21 +1,17 @@
 import { defineConfig } from 'astro/config'
-import tailwind from "@astrojs/tailwind"
-import mdx from "@astrojs/mdx"
+import mdx from '@astrojs/mdx'
+import sitemap from '@astrojs/sitemap'
+import tailwindcss from '@tailwindcss/vite'
 
-// const faviconHook = {
-// 	name: 'Favicon',
-// 	hooks: {
-// 		"astro:build:setup": async () => {
-// 			await Manifest.create('./src/assets/favicon.png', {
-// 				name: 'Template'
-// 			})
-// 		}
-// 	}
-// }
-
-// https://astro.build/config
 export default defineConfig({
-	integrations: [tailwind(), mdx()],
+	site: 'https://avior.me',
+	output: 'static',
+	integrations: [
+		mdx(),
+		sitemap({
+			filter: (page) => !/\/cv\/?$/.test(new URL(page).pathname)
+		})
+	],
 	compressHTML: true,
 	build: {
 		assets: 'assets',
@@ -27,17 +23,12 @@ export default defineConfig({
 	},
 	trailingSlash: 'never',
 	vite: {
+		plugins: [tailwindcss()],
 		server: {
 			watch: {
 				// support WSL strange things
 				usePolling: !!process.env.WSL_DISTRO_NAME
 			}
 		}
-	},
-	// Customizable depending on goal
-	output: 'static',
-	// adapter: node({
-	// 	mode: "standalone"
-	// }),
-	site: 'https://avior.me'
+	}
 })

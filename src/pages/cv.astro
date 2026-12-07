@@ -1,28 +1,20 @@
 ---
+import { Image } from 'astro:assets'
 import Base from 'layouts/Base.astro'
-import Picture from 'components/Picture.astro'
 import Me from 'assets/pages/cv/me.jpg'
-import { objectMap } from '@dzeio/object-util'
 
-const skills = {
-	'Langages': 'Typescript/JavaScript, Web (HTML/CSS), Kotlin, C++',
-	'Frameworks': 'Astro, NextJS, Android (MVVM), PlatformIO',
-	'Softwares': 'Git, VSCode, Zed',
-	'Tertiaire': 'Gestion de projet, Encadrement de collaborateurs'
-} as const
+const summary =
+	'Développeur full stack indépendant depuis 2019. Je conçois des sites, des applications et des API, et je les maintiens après la mise en ligne.'
 
-const skillColor: Record<keyof typeof skills, string> = {
-	'Langages': 'amber',
-	'Frameworks': 'sky',
-	'Softwares': 'teal',
-	'Tertiaire': 'gray'
+const skills: Record<string, Array<string>> = {
+	Langages: ['TypeScript / JavaScript', 'Kotlin', 'C++', 'Python', 'Java', 'Go'],
+	'Web & mobile': ['Astro', 'Next.js', 'React Native', 'Electron', 'Android'],
+	'Embarqué & données': ['Bluetooth', 'NFC', 'PlatformIO', 'MySQL', 'OpenCV', 'TensorFlow'],
+	Infrastructure: ['Linux', 'nginx', 'Docker', 'GeoDNS', 'Load balancing', 'Reverse proxy', 'Supervision'],
+	'Outils & méthode': ['Git', 'Vite', 'Gestion de projet', 'Encadrement']
 }
 
-const passions: Array<string> = [
-	'Pokémon',
-	'Tennis',
-	'Programation'
-]
+const passions = ['Pokémon', 'Tennis', 'Programmation']
 
 const jobs: Array<{
 	company: string
@@ -33,126 +25,245 @@ const jobs: Array<{
 		client?: string
 		description: string
 		technics?: Array<string>
-}>
-}> = [{
-	company: 'Aptatio',
-	start: '2019-09-30',
-	projects: [{
-		name: 'Ifremer LOOP',
-		client: 'Ifremer',
-		description: 'Développement d’une application de gestion des réponses des appels à données et participations aux groupes internationaux',
-		technics: [
-			'Gestion de projet',
-			'Conception de logiciel',
-			'Développement de logiciel Web (Framework Astro & Typescript)'
+	}>
+}> = [
+	{
+		company: 'Aptatio · Responsable du développement logiciel',
+		start: 'sept. 2021',
+		projects: [
+			{
+				name: 'IMERTIO',
+				client: 'La Cité des congrès de Nantes',
+				description:
+					'Logiciel de co-création événementielle qui réunit un plan 2D, un jumeau numérique 3D et une expérience VR. Récompensé du 1er prix Innovation Award à l’AIPC 2024.',
+				technics: [
+					'Conception et développement de la partie technique',
+					'Moteur 2D, jumeau numérique 3D et expérience VR',
+					'Synchronisation en temps réel entre les utilisateurs',
+					'Encadrement de l’équipe logiciel'
+				]
+			},
+			{
+				name: 'Gwaleen',
+				client: 'Ifremer & Aptatio',
+				description: 'Développement de plusieurs modules logiciels des ichtyomètres électroniques Gwaleen.',
+				technics: [
+					'Logiciel Android de gestion des données des ichtyomètres connectés (Kotlin)',
+					'Protocole Bluetooth entre deux appareils Android pour de la vidéo (Kotlin)',
+					'Logiciel embarqué des ichtyomètres Gwaleen (C++)'
+				]
+			},
+			{
+				name: 'Produits connectés',
+				description: 'Conception et développement de plusieurs produits mêlant logiciel, réseau et électronique.',
+				technics: [
+					'Caméra 4G connectée basse consommation (TypeScript, Python, réseau)',
+					'Hologramme connecté (C++, chiffrement)',
+					'Application de prise de mesures et de photos en Bluetooth (Kotlin)',
+					'Application de test d’un logiciel embarqué (React Native, Bluetooth, NFC)'
+				]
+			},
+			{
+				name: 'Autres projets',
+				description:
+					'Gestion de projet, applications métier et infrastructure interne, dont LOOP pour l’Ifremer et la gestion des serveurs de l’entreprise.',
+				technics: ['Astro & TypeScript', 'SSO', 'Supervision', 'Maintenance préventive']
+			}
 		]
-	}, {
-		name: 'Gwaleen',
-		client: 'Ifremer & Aptatio',
-		description: 'Développement de plusieurs modules logiciel des Ichtyomètre éléctronique Gwaleen',
-		technics: [
-			'Création et maintenance d\'un Logiciel Android de Gestion de donnée provenant d\'Ichtyomètres Connecté (Kotlin)',
-			'Conception et Création d\'un protocol de communication entre 2 appareil Android en bluetooth pour de la donnée Vidéo (Kotlin)',
-			'Gestion et création du code embarqué dans les Ichtyomètres Gwaleen (C++)'
+	},
+	{
+		company: 'Aptatio · Full Stack Engineer',
+		start: 'oct. 2019',
+		end: 'oct. 2021',
+		projects: [
+			{
+				name: 'Notice de montage interactive',
+				description: 'Conception et développement d’une notice de montage et de configuration interactive.',
+				technics: ['TypeScript', 'Electron']
+			},
+			{
+				name: 'Reconnaissance de bouteilles',
+				description:
+					'Développement d’une IA de reconnaissance de bouteilles et activation de matériel mécanique selon des paramètres précis.',
+				technics: ['Python', 'OpenCV', 'TensorFlow', 'TypeScript', 'Java', 'WebSocket']
+			},
+			{
+				name: 'Nudg',
+				description: 'Module d’affichage e-paper portable basse consommation.',
+				technics: ['TypeScript', 'Next.js', 'Python']
+			}
 		]
-	}, {
-		name: 'ImmerCité',
-		client: 'La cité des congrès de Nantes',
-		description: 'Création d\'ImmerCité, un logiciel immersif pour la présentation d\'événements, primé au concours international des Cités des Congrès et lauréat du 1er prix Innovation Award à la conférence annuelle de l\'AIPC au Costa Rica.',
-		technics: [
-			'Conception de logiciel',
-			'Développement de logiciel Web (Framework NextJS & Typescript)',
-			'Création d\'un engine de gestion 2D pour le placement et l\'automatisation des objets dans les salles de la cité',
-			'Gestion de la communication et synchronisation entre plusieurs ordinateurs (WebSocket & ExpressJS)',
-			'Programation de la 3D dans Unity puis Godot (C#, GDScript)'
+	},
+	{
+		company: 'Aptatio · Software Developer',
+		start: 'avr. 2019',
+		end: 'sept. 2019',
+		projects: [
+			{
+				name: 'COBOT',
+				description: 'Logiciel embarqué Arduino pour l’affichage de LEDs sur un modèle COBOT.',
+				technics: ['C++', 'Arduino']
+			},
+			{
+				name: 'CRM interne',
+				description: 'Automatisation de la génération de devis et de bons de commande au format .odt.',
+				technics: ['TypeScript', 'Go', 'MySQL']
+			}
 		]
-	}, {
-		name: 'Gestion de l\'infrastructure',
-		description: 'Gestion de l\'infrastructure Réseau de l\'entreprise',
-		technics: [
-			'mise en place d\'un SSO (Single sign-on)',
-			'Gestion de la donnée utilisateur/client',
-			'Mise en ligne des logiciels Client',
-			'Maintenance Préventive des serveurs'
+	},
+	{
+		company: 'Avior · Développeur indépendant',
+		start: 'avr. 2019',
+		projects: [
+			{
+				name: 'TCGdex',
+				description:
+					'API open source multilingue (14 langues) pour le Pokémon JCC, avec SDK TypeScript et Kotlin, servie par 8 serveurs sur 3 continents et utilisée jusqu’à 1,6 milliard de fois par mois.',
+				technics: [
+					'Collecte et normalisation des données depuis de multiples sources',
+					'Création et maintenance d’une API servant jusqu’à 1,6 milliard de requêtes par mois en 2026',
+					'Infrastructure de 8 serveurs sur 3 continents (Canada, France, Singapour) avec GeoDNS, reverse proxy et load balancing',
+					'Documentation et outillage pour les développeurs',
+					'Animation d’une communauté autour du jeu de cartes'
+				]
+			},
+			{
+				name: 'Studiomoto',
+				client: 'Spideer',
+				description: 'Plateforme de référencement d’événements moto en France (2018–2023), avec recherche par date, région et type.',
+				technics: ['Next.js', 'TypeScript', 'MongoDB', 'Firebase', 'Docker']
+			},
+			{
+				name: 'FI3D',
+				description: 'Agrégateur de filaments pour l’impression 3D FDM, avec collecte et normalisation de données multi-sources.',
+				technics: ['Next.js', 'TypeScript', 'Appwrite', 'Collecte de données', 'Docker']
+			}
 		]
-	}]
-}, {
-	company: 'Auto-Entreprise',
-	start: '2019-04-01',
-	projects: [{
-		name: 'TCGdex',
-		description: 'Développement de TCGdex, une API open source multilingue (14 langues) pour le jeu de cartes Pokémon JCC, offrant des fonctionnalités avancées aux développeurs et amateurs du jeu.',
-		technics: [
-			'Récupération des données depuis une multitude de sources',
-			'Création et maintenance d\'une API avec + de 4 Millions de requettes par mois',
-			'Mise en place d\'outillages pour simplifier l\'usage de l\'API aux développeurs',
-			'Maintenance et gestion d\'une communauté autour du jeux de carte Pokémon'
-		]
-	}]
-}]
+	}
+]
+
+const independentJobs = jobs.filter((job) => job.company.startsWith('Avior'))
+const corporateJobs = jobs.filter((job) => !job.company.startsWith('Avior'))
 ---
 
-<Base>
-	<main class="container py-8">
-		<div class="flex gap-4">
-			<div class="w-1/4 flex flex-col gap-4">
-				<Picture src={Me} innerClass="rounded-xl" />
-				<h1 class="font-bold text-5xl text-center">Florian Bouillon</h1>
-				<div>
-					<p>Compétences :</p>
-					<div class="hidden bg-amber-300 bg-sky-300 bg-teal-300"></div>
-					<ul class="pl-6 list-disc">
-						{objectMap(skills, (it, key) => (
-							<li>{key}: {it.split(',').map((it) => <span class:list={[`bg-${skillColor[key]}-300`, "inline-block px-2 py-1 m-1 text-black rounded-xl"]}>{it}</span>)}</li>
-						))}
-					</ul>
-				</div>
-				<div>
-					<p>Passions :</p>
-					<ul class="pl-2 list-disc">
-						{passions.map((it) => (
-							<li>{it}</li>
-						))}
-					</ul>
-				</div>
+<Base title="CV · Florian Bouillon" description="CV de Florian Bouillon." noindex>
+	<div class="mx-auto max-w-5xl px-6 py-10 print:max-w-none print:px-0 print:py-0">
+		<div class="mb-8 flex items-center justify-between print:hidden">
+			<a href="/" class="link text-sm">← Retour au site</a>
+			<button id="print-cv" type="button" class="btn btn-secondary">Imprimer / PDF</button>
+		</div>
+
+		<header class="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-center print:border-black/20">
+			<Image src={Me} alt="Portrait de Florian Bouillon" width={144} height={144} class="size-36 rounded-[2px] object-cover" />
+			<div>
+				<h1 class="text-4xl font-light tracking-[-0.03em]">Florian Bouillon</h1>
+				<p class="mt-2 text-lg text-ink-soft">Développeur full stack indépendant · Avior</p>
+				<p class="mt-3 text-sm text-ink-faint">Nantes et alentours, France · contact@avior.me · +33 6 72 29 26 83</p>
+				<p class="mt-4 max-w-2xl text-sm leading-6 text-ink-soft">{summary}</p>
 			</div>
-			<div class="w-3/4">
-				<div class="">
-					<h2 class="text-4xl font-bold">Expérience professionnel</h2>
-					{jobs.map((company) => (
-						<div class="mt-6">
-							<div class="flex justify-between items-center">
-								<h2 class="text-2xl font-semibold">{company.company}</h2>
-								<div class="italic">{company.start} - {company.end ?? 'Aujourd\'hui'}</div>
+		</header>
+
+		<div class="mt-8 grid gap-10 md:grid-cols-[0.8fr_1.2fr] print:grid-cols-[0.8fr_1.2fr]">
+			<aside class="space-y-8">
+				<section>
+					<h2 class="text-xs font-medium text-ink-faint">Compétences</h2>
+					<div class="mt-4 space-y-4">
+						{Object.entries(skills).map(([group, items]) => (
+							<div>
+								<p class="text-sm font-medium">{group}</p>
+								<p class="mt-1 text-sm text-ink-soft">{items.join(', ')}</p>
 							</div>
-							<div class="pl-2">
-								{company.projects.map((it, idx) => (
-									<div>
-										{idx > 0 && (
-											<hr class="my-2 border-t-2 border-gray-500" />
-										)}
-										<div class="flex justify-between items-center">
-											<p class="text-xl font-[550]">- {it.name}</p>
-											{it.client && (
-												<p>{it.client}</p>
+						))}
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-xs font-medium text-ink-faint">Passions</h2>
+					<ul class="mt-3 list-disc pl-5 text-sm text-ink-soft">
+						{passions.map((passion) => <li>{passion}</li>)}
+					</ul>
+				</section>
+
+				<section>
+					<h2 class="text-xs font-medium text-ink-faint">Langues</h2>
+					<p class="mt-3 text-sm text-ink-soft">Français (natif) · Anglais (professionnel)</p>
+				</section>
+			</aside>
+
+			<main class="space-y-8">
+				<section>
+					<h2 class="text-xl font-medium tracking-[-0.02em]">Activité indépendante</h2>
+					<div class="mt-5 space-y-8">
+						{independentJobs.map((company) => (
+							<div>
+								<div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+									<h3 class="text-lg font-medium">{company.company}</h3>
+									<p class="text-sm text-ink-soft">{company.start} – {company.end ?? 'Aujourd’hui'}</p>
+								</div>
+								<div class="mt-4 space-y-6">
+									{company.projects.map((project) => (
+										<div>
+											<div class="flex flex-wrap items-baseline justify-between gap-2">
+												<h4 class="font-medium">{project.name}</h4>
+												{project.client && <p class="text-sm text-ink-faint">{project.client}</p>}
+											</div>
+											<p class="mt-2 text-sm leading-6 text-ink-soft">{project.description}</p>
+											{project.technics && (
+												<ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-soft">
+													{project.technics.map((technic) => <li>{technic}</li>)}
+												</ul>
 											)}
 										</div>
-										<p class="mt-2 pl-4">{it.description}</p>
-										{it.technics && (
-											<div class="pl-4 mt-2">
-												<p>Tâches:</p>
-												<ul class="list-disc pl-6">
-													{it.technics?.map((tech) => <li>{tech}</li>)}
-												</ul>
-											</div>
-										)}
-									</div>
-								))}
+									))}
+								</div>
 							</div>
-						</div>
-					))}
-				</div>
-			</div>
+						))}
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-xl font-medium tracking-[-0.02em]">Expérience en entreprise</h2>
+					<div class="mt-5 space-y-8">
+						{corporateJobs.map((company) => (
+							<div>
+								<div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+									<h3 class="text-lg font-medium">{company.company}</h3>
+									<p class="text-sm text-ink-soft">{company.start} – {company.end ?? 'Aujourd’hui'}</p>
+								</div>
+								<div class="mt-4 space-y-6">
+									{company.projects.map((project) => (
+										<div>
+											<div class="flex flex-wrap items-baseline justify-between gap-2">
+												<h4 class="font-medium">{project.name}</h4>
+												{project.client && <p class="text-sm text-ink-faint">{project.client}</p>}
+											</div>
+											<p class="mt-2 text-sm leading-6 text-ink-soft">{project.description}</p>
+											{project.technics && (
+												<ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-soft">
+													{project.technics.map((technic) => <li>{technic}</li>)}
+												</ul>
+											)}
+										</div>
+									))}
+								</div>
+							</div>
+						))}
+					</div>
+				</section>
+			</main>
 		</div>
-	</main>
-</Layout>
+	</div>
+</Base>
+
+<script>
+	document.getElementById('print-cv')?.addEventListener('click', () => window.print())
+</script>
+
+<style>
+	@media print {
+		:global(body) {
+			background: white !important;
+			color: black !important;
+		}
+	}
+</style>
