@@ -62,6 +62,13 @@ describe('legal', () => {
 		expect(legal.sourceUrl).toBe('https://github.com/aviortheking/avior.me')
 		expect(legal.licenseUrl).toContain('creativecommons.org')
 	})
+
+	test('documents the publisher and the host', () => {
+		expect(legal.siren).toMatch(/^\d{3} \d{3} \d{3}$/)
+		expect(legal.host.name).toContain('OVH')
+		expect(legal.host.address).toContain('Roubaix')
+		expect(legal.host.phoneHref).toMatch(/^tel:\+\d+$/)
+	})
 })
 
 describe('services', () => {

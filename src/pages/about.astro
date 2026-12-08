@@ -3,9 +3,10 @@ import Layout from 'layouts/Layout.astro'
 import Container from 'components/global/Container.astro'
 import Section from 'components/global/Section.astro'
 import SectionHeading from 'components/global/SectionHeading.astro'
+import ButtonLink from 'components/global/ButtonLink.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
 import PageHeader from 'components/global/PageHeader.astro'
-import ClientLogo from 'components/global/ClientLogo.astro'
+import ClientLink from 'components/global/ClientLink.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { getClients } from 'lib/content'
 import { skillGroups, timeline, values } from 'data/about'
@@ -52,8 +53,8 @@ const jsonLd = {
 			<div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
 				<div>
 					<p class="body-copy">
-						J’ai commencé à programmer en 2015, et à en vivre en 2019. Depuis, je partage mon temps entre Avior et Aptatio, où je suis
-						responsable du développement logiciel. Côté Avior, TCGdex, Studiomoto et FI3D sont les projets qui ont le plus compté.
+						J’ai commencé à programmer en 2015, et à en vivre en 2019. Depuis, je travaille à mon compte sous le nom Avior. TCGdex,
+						Studiomoto et FI3D sont les projets qui ont le plus compté.
 					</p>
 					<p class="body-copy mt-4">
 						Je préfère passer du temps à comprendre le besoin plutôt qu’à empiler des outils. La bonne réponse est souvent plus simple que
@@ -77,6 +78,10 @@ const jsonLd = {
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
 						<dt class="text-ink-faint">Basé à</dt>
 						<dd>Nantes et alentours</dd>
+					</div>
+					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
+						<dt class="text-ink-faint">Intervention</dt>
+						<dd>{site.serviceArea}</dd>
 					</div>
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
 						<dt class="text-ink-faint">Activité</dt>
@@ -163,10 +168,12 @@ const jsonLd = {
 				eyebrow="Clients"
 				title="Quelques clients"
 				description="Des missions ponctuelles ou sur plusieurs années."
-			/>
-			<div class="mt-8 grid gap-x-10 border-t border-line sm:grid-cols-3">
+			>
+				<ButtonLink slot="action" href="/clients" variant="ghost" arrow>Toutes les histoires</ButtonLink>
+			</SectionHeading>
+			<div class="mt-8 border-t border-line">
 				{clients.map((client) => (
-					<ClientLogo client={client} />
+					<ClientLink client={client} />
 				))}
 			</div>
 		</Container>

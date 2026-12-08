@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { features } from '../src/data/features'
 
 const email = 'contact@avior.me'
 const phoneHref = 'tel:+33672292683'
+const navLabels = ['Projets', 'Services', ...(features.blog ? ['Blog'] : []), 'À propos', 'Contact']
 
 test.describe('Accueil', () => {
 	test('renders the landing page', async ({ page }) => {
@@ -15,7 +17,7 @@ test.describe('Accueil', () => {
 		await expect(page.getByRole('heading', { level: 1 })).toContainText('Votre projet web')
 
 		const nav = page.getByRole('navigation', { name: 'Navigation principale' })
-		for (const label of ['Projets', 'Services', 'Blog', 'À propos', 'Contact']) {
+		for (const label of navLabels) {
 			await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible()
 		}
 
@@ -59,11 +61,32 @@ test.describe('Parcours public', () => {
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 	})
 
+	test('shows the TCGdex traffic trend without a monthly table', async ({ page }) => {
+		await page.goto('/projets/tcgdex')
+		await expect(page.getByRole('heading', { name: 'Trafic', exact: true })).toBeVisible()
+		await expect(page.locator('article table')).toHaveCount(0)
+		await expect(page.getByRole('img', { name: /Le trafic passe/ })).toBeVisible()
+	})
+
 	test('lists open source projects after the case studies', async ({ page }) => {
 		await page.goto('/projets')
 		await expect(page.getByRole('heading', { name: 'Autres réalisations' })).toBeVisible()
 		await expect(page.getByRole('link', { name: /codestats-readme/ })).toBeVisible()
 		await expect(page.locator('#autres-realisations')).toContainText('TCGdex · SDK & outils')
+	})
+
+	test('tells the story of each client', async ({ page }) => {
+		await page.goto('/clients')
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Des projets, des relations.')
+
+		const rows = page.locator('a[href^="/clients/"]')
+		await expect(rows).toHaveCount(4)
+
+		await page.getByRole('link', { name: /Nasap3D/ }).click()
+		await expect(page).toHaveURL(/\/clients\/nasap3d$/)
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nasap3D')
+		await expect(page.locator('article.prose-article h2').first()).toBeVisible()
+		await expect(page.locator('aside').getByText('www.nasap3d.com')).toBeVisible()
 	})
 
 	test('renders the services page with its pricing FAQ', async ({ page }) => {
@@ -81,6 +104,7 @@ test.describe('Parcours public', () => {
 	})
 
 	test('lists posts and opens one', async ({ page }) => {
+		test.skip(!features.blog, 'Blog désactivé')
 		await page.goto('/blog')
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Notes')
 
@@ -111,6 +135,16 @@ test.describe('Parcours public', () => {
 		await expect(page.getByRole('link', { name: 'Retour à l’accueil', exact: true })).toBeVisible()
 	})
 
+	test('renders the legal page', async ({ page }) => {
+		await page.goto('/mentions-legales')
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mentions légales')
+		await expect(page.getByRole('heading', { name: 'Données personnelles' })).toBeVisible()
+		await expect(page.getByRole('heading', { name: 'Cookies et stockage local' })).toBeVisible()
+		await expect(page.locator('article')).toContainText('SIREN : 849 558 267')
+		await expect(page.locator('article')).toContainText('OVH SAS')
+		await expect(page.getByRole('link', { name: 'CNIL' })).toHaveAttribute('href', /cnil\.fr/)
+	})
+
 	test('keeps the CV private', async ({ page }) => {
 		const response = await page.goto('/cv')
 		expect(response?.status()).toBe(200)
@@ -133,7 +167,11 @@ test.describe('Parcours public', () => {
 		const body = await sitemap.text()
 
 		expect(body).toContain('/projets')
-		expect(body).toContain('/blog')
+		if (features.blog) {
+			expect(body).toContain('/blog')
+		} else {
+			expect(body).not.toContain('/blog')
+		}
 		expect(body).not.toContain('/cv')
 	})
 
@@ -161,7 +199,7 @@ test.describe('Mobile', () => {
 		const menu = page.locator('#mobile-menu')
 		await expect(menu).toBeVisible()
 
-		await menu.getByRole('link', { name: 'Blog', exact: true }).click()
-		await expect(page).toHaveURL(/\/blog$/)
+		await menu.getByRole('link', { name: 'Services', exact: true }).click()
+		await expect(page).toHaveURL(/\/services$/)
 	})
 })

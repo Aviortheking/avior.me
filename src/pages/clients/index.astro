@@ -1,0 +1,34 @@
+---
+import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Breadcrumb from 'components/global/Breadcrumb.astro'
+import PageHeader from 'components/global/PageHeader.astro'
+import ClientLink from 'components/global/ClientLink.astro'
+import ContactCTA from 'components/global/ContactCTA.astro'
+import { getClients } from 'lib/content'
+
+const clients = await getClients()
+---
+
+<Layout
+	title="Clients · Avior"
+	description="Quelques clients et l’histoire de la collaboration : le besoin, ce que j’ai fait et ce que ça change."
+>
+	<Container class="pb-16">
+		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Clients' }]} />
+
+		<PageHeader
+			label="Clients"
+			title="Des projets, des relations."
+			intro="Derrière chaque logo, il y a un besoin concret et une collaboration. Voici ce que j’ai fait, et pourquoi ça tient dans le temps."
+		/>
+
+		<div class="border-t border-line">
+			{clients.map((client) => (
+				<ClientLink client={client} />
+			))}
+		</div>
+	</Container>
+
+	<ContactCTA />
+</Layout>

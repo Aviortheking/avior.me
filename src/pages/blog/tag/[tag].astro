@@ -5,8 +5,10 @@ import Breadcrumb from 'components/global/Breadcrumb.astro'
 import PageHeader from 'components/global/PageHeader.astro'
 import PostIndex from 'components/global/PostIndex.astro'
 import { collectTags, getPosts, tagSlug } from 'lib/content'
+import { features } from 'data/features'
 
 export async function getStaticPaths() {
+	if (!features.blog) return []
 	const posts = await getPosts()
 	const tags = collectTags(posts)
 	return tags.map((tag) => ({

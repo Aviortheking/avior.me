@@ -1,3 +1,5 @@
+import { features } from './features'
+
 export const site = {
 	name: 'Avior',
 	author: 'Florian Bouillon',
@@ -8,6 +10,7 @@ export const site = {
 	phone: '+33 6 72 29 26 83',
 	phoneHref: 'tel:+33672292683',
 	location: 'Nantes et alentours, France',
+	serviceArea: 'Présentiel à Nantes, à distance ailleurs',
 	timezone: 'Europe/Paris',
 	availability: 'Disponible pour de nouveaux projets',
 	responseTime: 'Réponse sous 48 h ouvrées',
@@ -49,7 +52,7 @@ export const socials: Array<SocialLink> = [
 	},
 	{
 		name: 'x',
-		label: 'X',
+		label: 'Twitter',
 		href: 'https://x.com/aviortheking',
 		external: true
 	}
@@ -63,7 +66,7 @@ export interface NavItem {
 export const navigation: Array<NavItem> = [
 	{ label: 'Projets', href: '/projets' },
 	{ label: 'Services', href: '/services' },
-	{ label: 'Blog', href: '/blog' },
+	...(features.blog ? [{ label: 'Blog', href: '/blog' }] : []),
 	{ label: 'À propos', href: '/about' },
 	{ label: 'Contact', href: '/contact' }
 ]
@@ -71,5 +74,13 @@ export const navigation: Array<NavItem> = [
 export const legal = {
 	license: 'CC BY-SA 4.0',
 	licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-	sourceUrl: 'https://github.com/aviortheking/avior.me'
+	sourceUrl: 'https://github.com/aviortheking/avior.me',
+	siren: '849 558 267',
+	host: {
+		name: 'OVH SAS',
+		address: '2 rue Kellermann, 59100 Roubaix, France',
+		phone: '1007',
+		phoneHref: 'tel:+33972101007',
+		rcs: 'RCS Lille Métropole 424 761 419'
+	}
 } as const

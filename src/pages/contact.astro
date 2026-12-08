@@ -4,9 +4,8 @@ import Container from 'components/global/Container.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
 import PageHeader from 'components/global/PageHeader.astro'
 import { ArrowRight, Phone } from '@lucide/astro'
-import { site, socials } from 'data/site'
-
-const externalSocials = socials.filter((social) => social.external)
+import SocialLinks from 'components/global/SocialLinks.astro'
+import { site } from 'data/site'
 ---
 
 <Layout
@@ -46,8 +45,12 @@ const externalSocials = socials.filter((social) => social.external)
 						<a class="link" href={site.phoneHref}>{site.phone}</a>
 					</div>
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
-						<p class="text-ink-faint">Localisation</p>
+						<p class="text-ink-faint">Basé à</p>
 						<p>{site.location}</p>
+					</div>
+					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
+						<p class="text-ink-faint">Intervention</p>
+						<p>{site.serviceArea}</p>
 					</div>
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
 						<p class="text-ink-faint">Fuseau</p>
@@ -55,19 +58,7 @@ const externalSocials = socials.filter((social) => social.external)
 					</div>
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
 						<p class="text-ink-faint">Réseaux</p>
-						<ul class="flex flex-wrap gap-x-4 gap-y-1">
-							{externalSocials.map((social) => (
-								<li>
-									<a
-										href={social.href}
-										class="transition-colors duration-150 hover:text-accent"
-										{...(social.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-									>
-										{social.label}
-									</a>
-								</li>
-							))}
-						</ul>
+						<SocialLinks showLabels class="gap-x-4 gap-y-1" />
 					</div>
 				</div>
 			</div>

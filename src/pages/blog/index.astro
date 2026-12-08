@@ -5,37 +5,49 @@ import Breadcrumb from 'components/global/Breadcrumb.astro'
 import PageHeader from 'components/global/PageHeader.astro'
 import PostIndex from 'components/global/PostIndex.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
+import { features } from 'data/features'
 import { collectTags, getPosts } from 'lib/content'
 
-const posts = await getPosts()
+const posts = features.blog ? await getPosts() : []
 const tags = collectTags(posts)
 ---
 
 <Layout
 	title="Blog · Avior"
 	description="Notes techniques et retours de terrain de Florian Bouillon."
+	noindex={!features.blog}
 >
 	<Container class="pb-16">
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Blog' }]} />
 
-		<PageHeader
-			label="Blog"
-			title="Notes"
-			intro="J’écris sur ce que je construis, ce que je casse et ce que je répare. Pas de calendrier fixe."
-		/>
+		{features.blog ? (
+			<>
+				<PageHeader
+					label="Blog"
+					title="Notes"
+					intro="J’écris sur ce que je construis, ce que je casse et ce que je répare. Pas de calendrier fixe."
+				/>
 
-		<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pb-8 text-xs text-ink-faint">
-			<a class="link" href="/rss.xml">Flux RSS</a>
-			{tags.map((tag) => (
-				<a class="transition-colors duration-150 hover:text-accent" href={`/blog/tag/${tag.slug}`}>
-					{tag.label} <span class="text-ink-faint/70">{tag.count}</span>
-				</a>
-			))}
-		</div>
+				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pb-8 text-xs text-ink-faint">
+					<a class="link" href="/rss.xml">Flux RSS</a>
+					{tags.map((tag) => (
+						<a class="transition-colors duration-150 hover:text-accent" href={`/blog/tag/${tag.slug}`}>
+							{tag.label} <span class="text-ink-faint/70">{tag.count}</span>
+						</a>
+					))}
+				</div>
 
-		<PostIndex posts={posts} />
+				<PostIndex posts={posts} />
 
-		{posts.length === 0 && <p class="body-copy">Les premiers articles arrivent bientôt.</p>}
+				{posts.length === 0 && <p class="body-copy">Les premiers articles arrivent bientôt.</p>}
+			</>
+		) : (
+			<PageHeader
+				label="Blog"
+				title="Le blog est en pause."
+				intro="Les articles reviennent bientôt. En attendant, les projets et le contact restent disponibles."
+			/>
+		)}
 	</Container>
 
 	<ContactCTA />

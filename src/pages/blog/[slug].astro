@@ -7,8 +7,10 @@ import Container from 'components/global/Container.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { formatDate, getPosts, readingTime, tagSlug } from 'lib/content'
+import { features } from 'data/features'
 
 export async function getStaticPaths() {
+	if (!features.blog) return []
 	const posts = await getPosts()
 	return posts.map((post, index) => ({
 		params: { slug: post.id },

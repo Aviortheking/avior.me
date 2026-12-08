@@ -1,0 +1,129 @@
+---
+import { render } from 'astro:content'
+import { Image } from 'astro:assets'
+import { ArrowLeft, ArrowRight } from '@lucide/astro'
+import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Breadcrumb from 'components/global/Breadcrumb.astro'
+import ContactCTA from 'components/global/ContactCTA.astro'
+import { getClients } from 'lib/content'
+
+export async function getStaticPaths() {
+	const clients = await getClients()
+	return clients.map((client) => ({
+		params: { client: client.id },
+		props: { client, clients }
+	}))
+}
+
+const { client, clients } = Astro.props
+const { Content } = await render(client)
+const { title, site, summary, sector, missions, logo } = client.data
+
+const currentIndex = clients.findIndex((item) => item.id === client.id)
+const nextClient = clients[(currentIndex + 1) % clients.length] ?? client
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: title,
+	description: summary,
+	about: sector,
+	url: `https://avior.me/clients/${client.id}`,
+	author: {
+		'@type': 'Person',
+		name: 'Florian Bouillon',
+		url: 'https://avior.me/about'
+	}
+}
+---
+
+<Layout title={`${title} · Client · Avior`} description={summary ?? title} jsonLd={jsonLd}>
+	<Container class="pb-16">
+		<Breadcrumb
+			items={[
+				{ text: 'Accueil', href: '/' },
+				{ text: 'Clients', href: '/clients' },
+				{ text: title }
+			]}
+		/>
+
+		<header class="grid gap-8 border-b border-line pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+			<div class="max-w-3xl">
+				<p class="label">{sector ? `Client · ${sector}` : 'Client'}</p>
+				<h1 class="page-title mt-4">{title}</h1>
+				{summary && <p class="body-copy mt-5 text-lg">{summary}</p>}
+			</div>
+
+			{logo && (
+				<div class="flex h-20 w-fit items-center border border-line bg-surface-strong px-6">
+					<Image
+						src={logo.src}
+						alt={title}
+						height={40}
+						class:list={[
+							'h-10 w-auto max-w-[11rem] object-contain opacity-80 grayscale',
+							logo.invert && 'dark:invert'
+						]}
+						loading="eager"
+					/>
+				</div>
+			)}
+		</header>
+
+		<div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+			<article class="prose-article">
+				<Content />
+			</article>
+
+			<aside class="lg:sticky lg:top-24 lg:self-start">
+				<dl class="border-t border-line text-sm">
+					{sector && (
+						<div class="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-line py-3">
+							<dt class="text-ink-faint">Secteur</dt>
+							<dd>{sector}</dd>
+						</div>
+					)}
+					{missions.length > 0 && (
+						<div class="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-line py-3">
+							<dt class="text-ink-faint">Missions</dt>
+							<dd>
+								<ul class="space-y-1">
+									{missions.map((mission) => (
+										<li>{mission}</li>
+									))}
+								</ul>
+							</dd>
+						</div>
+					)}
+					<div class="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-line py-3">
+						<dt class="text-ink-faint">Site</dt>
+						<dd class="break-all text-ink-soft">{site.replace(/^https?:\/\//, '').replace(/\/$/, '')}</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
+
+		<div class="mt-16 border-t border-line pt-8">
+			<a href="/clients" class="inline-flex items-center gap-2 text-sm text-ink-soft transition hover:text-ink">
+				<ArrowLeft class="size-4" aria-hidden="true" />
+				Tous les clients
+			</a>
+		</div>
+
+		{nextClient.id !== client.id && (
+			<a
+				href={`/clients/${nextClient.id}`}
+				class="group mt-8 flex items-center justify-between gap-4 border-t border-line pt-6"
+			>
+				<span>
+					<span class="label">Client suivant</span>
+					<span class="heading-3 mt-2 block">{nextClient.data.title}</span>
+				</span>
+				<ArrowRight class="size-5 shrink-0 text-ink-faint transition group-hover:translate-x-1 group-hover:text-accent" aria-hidden="true" />
+			</a>
+		)}
+	</Container>
+
+	<ContactCTA />
+</Layout>

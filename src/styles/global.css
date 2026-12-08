@@ -17,6 +17,7 @@
 	--color-accent: var(--c-accent);
 	--color-accent-soft: var(--c-accent-soft);
 	--color-on-accent: var(--c-on-accent);
+	--color-online: var(--c-online);
 
 	--color-night: var(--c-surface);
 	--color-night-soft: var(--c-surface-strong);
@@ -36,6 +37,11 @@
 	--c-accent: #b4123f;
 	--c-accent-soft: #f4dde3;
 	--c-on-accent: #fdfbf7;
+	--c-online: #3f7d55;
+	--c-glass: color-mix(in srgb, var(--c-surface) 72%, transparent);
+	--c-glass-strong: color-mix(in srgb, var(--c-surface) 88%, transparent);
+	--c-glass-border: color-mix(in srgb, var(--c-ink) 12%, transparent);
+	--c-glass-highlight: rgb(255 255 255 / 0.45);
 	color-scheme: light;
 }
 
@@ -50,6 +56,11 @@
 	--c-accent: #ff6b81;
 	--c-accent-soft: #3a1620;
 	--c-on-accent: #171614;
+	--c-online: #79d39c;
+	--c-glass: color-mix(in srgb, var(--c-surface) 74%, transparent);
+	--c-glass-strong: color-mix(in srgb, var(--c-surface) 90%, transparent);
+	--c-glass-border: color-mix(in srgb, var(--c-ink) 16%, transparent);
+	--c-glass-highlight: rgb(255 255 255 / 0.08);
 	color-scheme: dark;
 }
 
@@ -127,11 +138,31 @@
 		@apply text-[1.0625rem] leading-8 text-ink-soft;
 	}
 
-	.header-glass {
-		background-color: var(--c-surface);
-		background-color: color-mix(in srgb, var(--c-surface) 78%, transparent);
-		-webkit-backdrop-filter: blur(16px) saturate(140%);
-		backdrop-filter: blur(16px) saturate(140%);
+	.glass {
+		background: var(--c-glass);
+		-webkit-backdrop-filter: blur(14px) saturate(140%);
+		backdrop-filter: blur(14px) saturate(140%);
+		box-shadow: inset 0 1px 0 var(--c-glass-highlight);
+	}
+
+	.glass-strong {
+		background: var(--c-glass-strong);
+	}
+
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.glass,
+		.glass-strong {
+			background: var(--c-surface-strong);
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.glass,
+		.glass-strong {
+			background: var(--c-surface-strong);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
 	}
 
 	.btn {
@@ -148,6 +179,42 @@
 
 	.btn-accent {
 		@apply bg-accent text-on-accent hover:bg-ink hover:text-surface;
+	}
+
+	.contact-cta {
+		background: var(--c-accent);
+		color: var(--c-on-accent);
+	}
+
+	.dark .contact-cta {
+		background: #2a0d16;
+		color: var(--c-ink);
+	}
+
+	.contact-cta .cta-muted {
+		color: color-mix(in srgb, currentColor 74%, transparent);
+	}
+
+	.contact-cta .cta-line {
+		border-color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+
+	.contact-cta .cta-secondary {
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		color: inherit;
+	}
+
+	.contact-cta .cta-secondary:hover {
+		border-color: currentColor;
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+
+	.contact-cta .cta-link {
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	}
+
+	.contact-cta .cta-link:hover {
+		text-decoration-color: currentColor;
 	}
 
 	.btn-ghost {
@@ -192,6 +259,7 @@
 		@apply prose-headings:font-sans prose-headings:font-medium prose-headings:tracking-[-0.025em] prose-headings:text-ink;
 		@apply prose-h2:mt-12 prose-h2:text-2xl prose-h3:text-xl;
 		@apply prose-p:leading-8 prose-p:text-ink-soft;
+		@apply prose-strong:text-ink;
 		@apply prose-a:text-accent prose-a:underline prose-a:decoration-accent/30 prose-a:underline-offset-4 prose-a:transition hover:prose-a:decoration-accent;
 		@apply prose-img:rounded-[2px] prose-img:border prose-img:border-line;
 		@apply prose-blockquote:border-l-2 prose-blockquote:border-accent prose-blockquote:font-normal prose-blockquote:not-italic;
@@ -253,6 +321,7 @@
 	}
 
 	.project-card__media {
+		position: relative;
 		overflow: hidden;
 		aspect-ratio: 4 / 3;
 		border: 1px solid var(--c-line);
@@ -270,6 +339,97 @@
 
 	.project-card:hover .project-card__media img {
 		transform: scale(1.03);
+	}
+
+	.project-card__glass {
+		position: absolute;
+		right: 0.5rem;
+		bottom: 0.5rem;
+		left: 0.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.65rem 0.8rem;
+		border: 1px solid var(--c-glass-border);
+		background: color-mix(in srgb, var(--c-surface-strong) 92%, transparent);
+		color: var(--c-ink-soft);
+		font-size: 0.75rem;
+		line-height: 1.2;
+		-webkit-backdrop-filter: blur(22px) saturate(115%);
+		backdrop-filter: blur(22px) saturate(115%);
+		box-shadow: inset 0 1px 0 var(--c-glass-highlight);
+	}
+
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.project-card__glass {
+			background: var(--c-surface-strong);
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.project-card__glass {
+			background: var(--c-surface-strong);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
+	}
+
+	.project-card__glass-category {
+		color: var(--c-accent);
+		font-weight: 500;
+	}
+
+	.project-card__glass-year {
+		color: var(--c-ink-faint);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.hero-stats {
+		position: absolute;
+		right: 0.5rem;
+		bottom: 0.5rem;
+		left: 0.5rem;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		padding: 0.65rem 0.25rem;
+	}
+
+	.hero-stat {
+		padding: 0 0.6rem;
+		border-left: 1px solid var(--c-glass-border);
+	}
+
+	.hero-stat:first-child {
+		border-left: 0;
+		padding-left: 0.45rem;
+	}
+
+	.hero-stat__value {
+		display: block;
+		color: var(--c-ink);
+		font-size: 1rem;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.hero-stat__label {
+		display: block;
+		margin-top: 0.15rem;
+		color: var(--c-ink-faint);
+		font-size: 0.625rem;
+		line-height: 1.2;
+	}
+
+	@media (min-width: 640px) {
+		.hero-stat__value {
+			font-size: 1.125rem;
+		}
+
+		.hero-stat__label {
+			font-size: 0.6875rem;
+		}
 	}
 
 	.project-card__title {

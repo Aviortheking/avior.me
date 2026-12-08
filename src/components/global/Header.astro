@@ -10,7 +10,7 @@ const isActive = (href: string) =>
 	path === href || (href !== '/' && path.startsWith(`${href}/`))
 ---
 
-<header class="header-glass sticky top-0 z-40 border-b border-line">
+<header class="bg-surface sticky top-0 z-40 border-b border-line">
 	<div class="container-page flex h-16 items-center justify-between gap-6">
 		<a href="/" class="inline-flex items-center" aria-label="Avior, retour à l’accueil">
 			<Logo class="h-6 w-auto" />
@@ -45,7 +45,11 @@ const isActive = (href: string) =>
 		</div>
 	</div>
 
-	<div id="mobile-menu" class="border-t border-line bg-surface lg:hidden" hidden>
+	<div
+		id="mobile-menu"
+		class="glass glass-strong absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-line shadow-[0_28px_48px_-32px_rgba(0,0,0,0.4)] lg:hidden"
+		hidden
+	>
 		<nav class="container-page flex flex-col py-3" aria-label="Navigation mobile">
 			{navigation.map((item) => (
 				<a

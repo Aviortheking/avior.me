@@ -37,6 +37,12 @@ const projects = defineCollection({
 					target: z.string().optional()
 				})
 				.optional(),
+			docs: z
+				.object({
+					href: z.string(),
+					text: z.string().optional()
+				})
+				.optional(),
 			draft: z.boolean().default(false)
 		})
 })
@@ -51,6 +57,9 @@ const clients = defineCollection({
 		z.object({
 			title: z.string(),
 			site: z.string(),
+			summary: z.string().optional(),
+			sector: z.string().optional(),
+			missions: z.array(z.string()).default([]),
 			order: z.number().default(0),
 			logo: z
 				.object({

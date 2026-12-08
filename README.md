@@ -1,6 +1,6 @@
 # avior.me
 
-Personal site of **Florian Bouillon**, a freelance full stack developer in Nantes working under the **Avior** name. Independent projects come first; his day job at Aptatio is mentioned only as background.
+Personal site of **Florian Bouillon**, a freelance full stack developer in Nantes working under the **Avior** name. Independent projects come first.
 
 Built with [Astro](https://astro.build), TypeScript and Tailwind CSS. Fully static, French-only, deployed as a container behind NGINX.
 

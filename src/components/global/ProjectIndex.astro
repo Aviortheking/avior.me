@@ -31,16 +31,19 @@ const hasSpotlight = projects.length % 2 === 1
 						sizes={featured ? '(min-width: 1024px) 1100px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
 						loading={featured ? 'eager' : 'lazy'}
 					/>
+					<span class="project-card__glass">
+						{category && <span class="project-card__glass-category">{category}</span>}
+						<span class="project-card__glass-year">{year}</span>
+					</span>
 				</span>
 
 				<span class="flex flex-col gap-2">
-					{category && <span class="text-xs font-medium text-accent">{category}</span>}
 					<span class="project-card__title">{title}</span>
 					<span class="project-card__summary">{summary}</span>
 				</span>
 
 				<span class="project-card__footer">
-					<span>{role} · {year}</span>
+					<span>{role}</span>
 					<span class="project-card__more">
 						Voir le projet
 						<ArrowUpRight class="size-3.5" aria-hidden="true" />

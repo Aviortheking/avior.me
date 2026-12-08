@@ -1,19 +1,18 @@
 ---
-import { ArrowRight, ArrowUpRight, Phone } from '@lucide/astro'
-import { site, socials } from 'data/site'
-
-const externalSocials = socials.filter((social) => social.external)
+import { ArrowRight, Phone } from '@lucide/astro'
+import SocialLinks from 'components/global/SocialLinks.astro'
+import { site } from 'data/site'
 ---
 
-<section class="bg-accent text-on-accent">
+<section class="contact-cta">
 	<div class="container-page py-16 sm:py-20">
-		<div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+		<div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch">
 			<div>
-				<p class="text-sm font-medium text-on-accent/70">Un projet&nbsp;?</p>
+				<p class="cta-muted text-sm font-medium">Un projet&nbsp;?</p>
 				<h2 class="mt-3 text-[clamp(2.4rem,5.5vw,4.25rem)] font-normal leading-[0.98] tracking-[-0.045em]">
 					Racontez-moi le projet.
 				</h2>
-				<p class="mt-5 max-w-lg text-[1.0625rem] leading-7 text-on-accent/80">
+				<p class="cta-muted mt-5 max-w-lg text-[1.0625rem] leading-7">
 					Un appel de 30 minutes suffit souvent. Vous repartez avec une idée claire de ce que je peux faire, du temps que ça prend et du
 					budget.
 				</p>
@@ -23,42 +22,32 @@ const externalSocials = socials.filter((social) => social.external)
 						Écrire un e-mail
 						<ArrowRight class="size-4" aria-hidden="true" />
 					</a>
-					<a
-						class="btn border border-on-accent/40 text-on-accent hover:border-on-accent hover:bg-on-accent/10"
-						href={site.phoneHref}
-					>
+					<a class="btn cta-secondary" href={site.phoneHref}>
 						<Phone class="size-4" aria-hidden="true" />
 						{site.phone}
 					</a>
 				</div>
 			</div>
 
-			<div class="text-sm leading-7">
-				<p class="border-b border-on-accent/25 pb-3">
-					<a class="underline decoration-on-accent/40 underline-offset-4 hover:decoration-on-accent" href={`mailto:${site.email}`}>
-						{site.email}
-					</a>
-				</p>
-				<p class="border-b border-on-accent/25 py-3">
-					<a class="hover:underline" href={site.phoneHref}>{site.phone}</a>
-				</p>
-				<p class="border-b border-on-accent/25 py-3 text-on-accent/75">
-					{site.location} · {site.responseTime}
-				</p>
-				<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-					{externalSocials.map((social) => (
-						<li>
-							<a
-								href={social.href}
-								class="inline-flex items-center gap-1 text-on-accent/80 transition-colors duration-150 hover:text-on-accent"
-								{...(social.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-							>
-								{social.label}
-								<ArrowUpRight class="size-3" aria-hidden="true" />
-							</a>
-						</li>
-					))}
-				</ul>
+			<div class="flex flex-col justify-between gap-8">
+				<div>
+					<p class="cta-muted text-sm font-medium">Contact direct</p>
+					<p class="cta-muted mt-2 max-w-xs text-sm leading-6">Pas de formulaire. Un e-mail ou un appel suffit pour démarrer.</p>
+				</div>
+				<div class="text-sm leading-7">
+					<p class="cta-line border-b pb-3">
+						<a class="cta-link underline underline-offset-4" href={`mailto:${site.email}`}>
+							{site.email}
+						</a>
+					</p>
+					<p class="cta-line border-b py-3">
+						<a class="hover:underline" href={site.phoneHref}>{site.phone}</a>
+					</p>
+					<p class="cta-muted cta-line border-b py-3">
+						{site.serviceArea} · {site.responseTime}
+					</p>
+					<SocialLinks class="mt-4" linkClass="cta-muted hover:text-current" />
+				</div>
 			</div>
 		</div>
 	</div>

@@ -1,9 +1,9 @@
 ---
 import Logo from './Logo.astro'
-import { legal, navigation, site, socials } from 'data/site'
+import SocialLinks from './SocialLinks.astro'
+import { legal, navigation, site } from 'data/site'
 
 const year = new Date().getFullYear()
-const externalSocials = socials.filter((social) => social.external)
 ---
 
 <footer class="border-t border-line">
@@ -14,7 +14,7 @@ const externalSocials = socials.filter((social) => social.external)
 					<Logo class="h-5 w-auto" />
 				</a>
 				<p class="mt-4 text-sm leading-6 text-ink-soft">
-					Développeur indépendant à Nantes. Sites, applications métier et API.
+					Développeur indépendant à Nantes. Sites, applications métier et API, à Nantes ou à distance.
 				</p>
 				<p class="mt-4 text-xs text-ink-faint">{site.location} · {site.timezone}</p>
 			</div>
@@ -38,19 +38,7 @@ const externalSocials = socials.filter((social) => social.external)
 					<li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>
 					<li><a class="link" href={site.phoneHref}>{site.phone}</a></li>
 				</ul>
-				<ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-					{externalSocials.map((social) => (
-						<li>
-							<a
-								href={social.href}
-								class="text-ink-soft transition-colors duration-150 hover:text-accent"
-								{...(social.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-							>
-								{social.label}
-							</a>
-						</li>
-					))}
-				</ul>
+				<SocialLinks class="mt-5" />
 			</div>
 		</div>
 

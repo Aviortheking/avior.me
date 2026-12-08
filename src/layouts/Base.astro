@@ -22,6 +22,7 @@ const themeScript = `
 	<head>
 		<Seo {...Astro.props} />
 		<script is:inline set:html={themeScript} />
+		{import.meta.env.PROD && <script is:inline defer data-domain="avior.me" src="/js/script.js"></script>}
 		<slot name="head" />
 	</head>
 	<body>

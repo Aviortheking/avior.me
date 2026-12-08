@@ -8,15 +8,27 @@ import SectionHeading from 'components/global/SectionHeading.astro'
 import ButtonLink from 'components/global/ButtonLink.astro'
 import ProjectIndex from 'components/global/ProjectIndex.astro'
 import PostIndex from 'components/global/PostIndex.astro'
+import ClientLink from 'components/global/ClientLink.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
-import { getFeaturedProjects, getPosts } from 'lib/content'
+import { getClients, getFeaturedProjects, getPosts } from 'lib/content'
+import { features } from 'data/features'
 import { processSteps, services } from 'data/services'
 import { timeline } from 'data/about'
 import { site, socials } from 'data/site'
 
 const projects = await getFeaturedProjects(3)
 const featuredProject = projects[0]
-const posts = (await getPosts()).slice(0, 3)
+const posts = features.blog ? (await getPosts()).slice(0, 3) : []
+const clients = await getClients()
+
+const heroStats =
+	featuredProject?.id === 'tcgdex'
+		? [
+				{ value: '9 Md', label: 'requêtes en 2026' },
+				{ value: '14', label: 'langues' },
+				{ value: '8', label: 'serveurs' }
+			]
+		: []
 
 const serviceIcons = {
 	'applications-web': LayoutDashboard,
@@ -48,12 +60,15 @@ const jsonLd = {
 		<Container class="pb-14 pt-10 sm:pb-20 sm:pt-14">
 			<div class="flex flex-wrap items-baseline justify-between gap-3 text-xs text-ink-faint">
 				<p>Florian Bouillon, développeur full stack indépendant</p>
-				<p><span class="text-accent">●</span> Disponible pour de nouveaux projets</p>
+				<p>
+					<span class="mr-1.5 inline-block size-1.5 rounded-full bg-online align-middle" aria-hidden="true"></span>
+					Disponible pour de nouveaux projets
+				</p>
 			</div>
 
 			<div class="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
 				<div>
-					<h1 class="display max-w-2xl text-[clamp(2.65rem,5vw,4.35rem)]">
+					<h1 class="display max-w-2xl text-[clamp(2.65rem,5vw,4.35rem)] leading-[1.1]">
 						Votre projet web, de l’idée à la <span class="text-accent">mise en ligne</span>.
 					</h1>
 
@@ -69,7 +84,7 @@ const jsonLd = {
 
 					<p class="mt-6 text-sm text-ink-faint">Un appel de 30 minutes, sans engagement · Réponse sous 48 h ouvrées</p>
 
-					<p class="mt-8 border-t border-line pt-4 text-sm text-ink-faint">
+					<p class="mt-8 text-sm text-ink-faint">
 						Envie d’en savoir plus sur mon parcours&nbsp;?
 						<a class="link ml-1 text-ink" href="/about">Voir mon parcours</a>
 					</p>
@@ -77,7 +92,7 @@ const jsonLd = {
 
 				{featuredProject && (
 					<a href={`/projets/${featuredProject.id}`} class="group block">
-						<span class="block border border-line bg-surface-muted p-1.5">
+						<span class="relative block border border-line bg-surface-muted p-1.5">
 							<Image
 								src={featuredProject.data.cover}
 								alt={featuredProject.data.coverAlt ?? featuredProject.data.title}
@@ -87,6 +102,16 @@ const jsonLd = {
 								loading="eager"
 								fetchpriority="high"
 							/>
+							{heroStats.length > 0 && (
+								<span class="hero-stats glass border-t border-line">
+									{heroStats.map((stat) => (
+										<span class="hero-stat">
+											<span class="hero-stat__value">{stat.value}</span>
+											<span class="hero-stat__label">{stat.label}</span>
+										</span>
+									))}
+								</span>
+							)}
 						</span>
 						<span class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-ink-faint">
 							<span>{featuredProject.data.role} · {featuredProject.data.year}</span>
@@ -96,9 +121,13 @@ const jsonLd = {
 				)}
 			</div>
 
-			<div class="mt-12 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-baseline sm:justify-between">
-				<p class="label">Quelques projets et clients</p>
-				<p class="text-sm text-ink-soft">TCGdex · Studiomoto · FI3D · Spideer · Nasap3D</p>
+			<div class="mt-12">
+				<p class="label">Quelques clients</p>
+				<div class="mt-4 border-t border-line">
+					{clients.map((client) => (
+						<ClientLink client={client} />
+					))}
+				</div>
 			</div>
 
 		</Container>
@@ -109,19 +138,19 @@ const jsonLd = {
 			<dl class="grid grid-cols-1 gap-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
 				<div class="flex items-baseline justify-between gap-4 sm:block">
 					<dt class="text-xs text-ink-faint">Requêtes servies en 2026</dt>
-					<dd class="text-2xl tracking-[-0.03em] text-accent sm:mt-1 sm:text-3xl">8,99 Md</dd>
+					<dd class="text-3xl font-medium tracking-[-0.03em] text-accent sm:mt-1 sm:text-4xl">9 Md</dd>
 				</div>
 				<div class="flex items-baseline justify-between gap-4 sm:block">
 					<dt class="text-xs text-ink-faint">Langues couvertes par l’API</dt>
-					<dd class="text-2xl tracking-[-0.03em] text-accent sm:mt-1 sm:text-3xl">14</dd>
+					<dd class="text-3xl font-medium tracking-[-0.03em] text-accent sm:mt-1 sm:text-4xl">14</dd>
 				</div>
 				<div class="flex items-baseline justify-between gap-4 sm:block">
 					<dt class="text-xs text-ink-faint">Serveurs sur 3 continents</dt>
-					<dd class="text-2xl tracking-[-0.03em] text-accent sm:mt-1 sm:text-3xl">8</dd>
+					<dd class="text-3xl font-medium tracking-[-0.03em] text-accent sm:mt-1 sm:text-4xl">8</dd>
 				</div>
 				<div class="flex items-baseline justify-between gap-4 sm:block">
 					<dt class="text-xs text-ink-faint">Indépendant depuis</dt>
-					<dd class="text-2xl tracking-[-0.03em] text-accent sm:mt-1 sm:text-3xl">2019</dd>
+					<dd class="text-3xl font-medium tracking-[-0.03em] text-accent sm:mt-1 sm:text-4xl">2019</dd>
 				</div>
 			</dl>
 		</Container>
@@ -160,7 +189,7 @@ const jsonLd = {
 			<SectionHeading
 				eyebrow="Projets"
 				title="Trois exemples, trois contextes."
-				description="Pour chaque projet&nbsp;: le besoin, ce que j’ai fait, ce que ça a changé. D’autres sont sous accord de confidentialité."
+				description={'Pour chaque projet\u00a0: le besoin, ce que j’ai fait, ce que ça a changé. D’autres sont sous accord de confidentialité.'}
 			>
 				<ButtonLink slot="action" href="/projets" variant="ghost" arrow>Tous les projets</ButtonLink>
 			</SectionHeading>
@@ -205,8 +234,7 @@ const jsonLd = {
 					<h2 class="heading-2 mt-3">Florian Bouillon</h2>
 					<p class="body-copy mt-4">
 						Je suis indépendant depuis 2019. J’ai construit TCGdex, une API Pokémon servie par 8 serveurs sur 3 continents et utilisée
-						jusqu’à 1,6 milliard de fois par mois, Studiomoto et FI3D. Avant ça, j’ai travaillé chez Aptatio sur des logiciels pour
-						l’Ifremer et la Cité des congrès de Nantes.
+						jusqu’à 1,6 milliard de fois par mois, Studiomoto et FI3D.
 					</p>
 					<p class="mt-6 border-l-2 border-accent pl-4 text-lg leading-7 tracking-[-0.02em] text-ink">
 						Mon objectif, c’est que le projet tienne sans moi.
@@ -217,12 +245,13 @@ const jsonLd = {
 				</div>
 
 				<dl class="border-t border-line">
-					{timeline.slice(0, 3).map((entry) => (
+					{timeline.map((entry) => (
 						<div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[8rem_1fr] sm:gap-6">
 							<dt class="text-xs text-ink-faint">{entry.period}</dt>
 							<dd>
 								<p class="text-sm font-medium">{entry.title}</p>
 								{entry.subtitle && <p class="mt-0.5 text-xs text-ink-faint">{entry.subtitle}</p>}
+								<p class="mt-1 text-xs leading-5 text-ink-faint">{entry.description}</p>
 							</dd>
 						</div>
 					))}
@@ -231,15 +260,17 @@ const jsonLd = {
 		</Container>
 	</Section>
 
-	<Section>
-		<Container>
-			<SectionHeading eyebrow="Blog" title="Derniers articles" description="Ce que je retiens en construisant, cassant et réparant des projets.">
-				<ButtonLink slot="action" href="/blog" variant="ghost" arrow>Tous les articles</ButtonLink>
-			</SectionHeading>
+	{features.blog && (
+		<Section>
+			<Container>
+				<SectionHeading eyebrow="Blog" title="Derniers articles" description="Ce que je retiens en construisant, cassant et réparant des projets.">
+					<ButtonLink slot="action" href="/blog" variant="ghost" arrow>Tous les articles</ButtonLink>
+				</SectionHeading>
 
-			<PostIndex posts={posts} class="mt-8" />
-		</Container>
-	</Section>
+				<PostIndex posts={posts} class="mt-8" />
+			</Container>
+		</Section>
+	)}
 
 	<ContactCTA />
 </Layout>

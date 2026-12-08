@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import { features } from './src/data/features.ts'
 
 export default defineConfig({
 	site: 'https://avior.me',
@@ -9,7 +10,12 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
-			filter: (page) => !/\/cv\/?$/.test(new URL(page).pathname)
+			filter: (page) => {
+				const path = new URL(page).pathname
+				if (/\/cv\/?$/.test(path)) return false
+				if (!features.blog && /^\/blog(\/|$)/.test(path)) return false
+				return true
+			}
 		})
 	],
 	compressHTML: true,

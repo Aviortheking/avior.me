@@ -2,63 +2,132 @@
 import Layout from 'layouts/Layout.astro'
 import Container from 'components/global/Container.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
-import { site } from 'data/site'
+import PageHeader from 'components/global/PageHeader.astro'
+import { legal, site } from 'data/site'
+
+const updated = '8 décembre 2026'
 ---
 
 <Layout
 	title="Mentions légales · Avior"
-	description="Mentions légales, hébergement et traitement des données personnelles du site avior.me."
+	description="Éditeur, hébergement, propriété intellectuelle, cookies et traitement des données personnelles du site avior.me."
 >
-	<Container>
+	<Container class="pb-20">
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Mentions légales' }]} />
 
-		<article class="prose-article mx-auto max-w-3xl pb-20">
-			<h1>Mentions légales</h1>
+		<PageHeader
+			label="Légal"
+			title="Mentions légales"
+			intro="Qui édite ce site, où il est hébergé et ce qu’il advient de vos données."
+		/>
 
-			<h2>Éditeur du site</h2>
-			<p>
-				Le site <strong>avior.me</strong> est édité par <strong>{site.author}</strong>, entrepreneur individuel exerçant sous le nom
-				commercial <strong>Avior</strong>.
-			</p>
-			<ul>
-				<li>Adresse : {site.location}</li>
-				<li>E-mail : <a href={`mailto:${site.email}`}>{site.email}</a></li>
-				<li>Téléphone : <a href={site.phoneHref}>{site.phone}</a></li>
-				<li>Responsable de la publication : {site.author}</li>
-			</ul>
+		<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+			<article class="prose-article">
+				<h2>Éditeur du site</h2>
+				<p>
+					Le site <strong>avior.me</strong> est édité par <strong>{site.author}</strong>, entrepreneur individuel exerçant sous le nom
+					commercial <strong>Avior</strong>.
+				</p>
+				<ul>
+					<li>Adresse : {site.location}</li>
+					<li>SIREN : {legal.siren}</li>
+					<li>E-mail : <a href={`mailto:${site.email}`}>{site.email}</a></li>
+					<li>Téléphone : <a href={site.phoneHref}>{site.phone}</a></li>
+					<li>Responsable de la publication : {site.author}</li>
+				</ul>
 
-			<h2>Hébergement</h2>
-			<p>
-				Le site est hébergé sur une infrastructure dédiée. Les coordonnées complètes de l’hébergeur peuvent être obtenues sur demande à
-				<a href={`mailto:${site.email}`}>{site.email}</a>.
-			</p>
+				<h2>Hébergement</h2>
+				<p>
+					Le site est hébergé sur un serveur dédié loué à <strong>{legal.host.name}</strong>.
+				</p>
+				<ul>
+					<li>{legal.host.address}</li>
+					<li>Téléphone : <a href={legal.host.phoneHref}>{legal.host.phone}</a></li>
+					<li>{legal.host.rcs}</li>
+				</ul>
 
-			<h2>Propriété intellectuelle</h2>
-			<p>
-				Les textes, images et éléments graphiques de ce site sont la propriété de {site.author}, sauf mention contraire. Le contenu est
-				diffusé sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer noopener">CC BY-SA 4.0</a>.
-				Le code source du site est disponible sur <a href="https://github.com/aviortheking/avior.me" target="_blank" rel="noreferrer noopener">GitHub</a>.
-			</p>
+				<h2>Propriété intellectuelle</h2>
+				<p>
+					Les textes et éléments graphiques originaux de ce site sont la propriété de {site.author}, sauf mention contraire. Ils sont
+					diffusés sous licence <a href={legal.licenseUrl} target="_blank" rel="noreferrer noopener">{legal.license}</a>.
+				</p>
+				<p>
+					Les logos, marques et captures de projets clients restent la propriété de leurs détenteurs respectifs. Ils sont utilisés
+					uniquement pour illustrer les missions réalisées.
+				</p>
+				<p>
+					Le code source du site est disponible sur
+					<a href={legal.sourceUrl} target="_blank" rel="noreferrer noopener">GitHub</a>.
+				</p>
 
-			<h2>Données personnelles</h2>
-			<p>
-				Ce site ne propose pas de formulaire de contact et ne dépose pas de cookie publicitaire ou de suivi. Les échanges par e-mail ou par
-				téléphone sont utilisés uniquement pour répondre à votre demande.
-			</p>
-			<p>
-				La mesure d’audience est réalisée avec <strong>Plausible Analytics</strong>, une solution sans cookie qui ne collecte pas de données
-				personnelles et ne suit pas les visiteurs individuellement. Les données agrégées sont hébergées dans l’Union européenne.
-			</p>
-			<p>
-				Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression des données vous concernant en écrivant à
-				<a href={`mailto:${site.email}`}>{site.email}</a>.
-			</p>
+				<h2>Données personnelles</h2>
+				<p>
+					Ce site ne propose ni formulaire, ni compte, ni newsletter. Les informations transmises par e-mail ou par téléphone servent
+					uniquement à répondre à votre demande. Elles ne sont ni revendues ni utilisées à d’autres fins.
+				</p>
+				<p>
+					La mesure d’audience repose sur <strong>Plausible Analytics</strong>, une solution sans cookie qui ne collecte pas de données
+					personnelles et ne suit pas les visiteurs individuellement. Les données agrégées sont hébergées dans l’Union européenne.
+				</p>
+				<p>
+					Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression des données vous concernant en écrivant à
+					<a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez également introduire une réclamation auprès de la
+					<a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noreferrer noopener">CNIL</a>.
+				</p>
 
-			<h2>Contact</h2>
-			<p>
-				Pour toute question relative au site ou à son contenu, vous pouvez écrire à
-				<a href={`mailto:${site.email}`}>{site.email}</a>.
-			</p>
-		</article>
+				<h2>Cookies et stockage local</h2>
+				<p>
+					Le site ne dépose pas de cookie publicitaire ou de suivi. Le thème clair ou sombre est mémorisé dans le stockage local de votre
+					navigateur, uniquement pour conserver votre choix. Vous pouvez l’effacer à tout moment depuis les réglages de votre navigateur.
+				</p>
+
+				<h2>Liens externes</h2>
+				<p>
+					Le site renvoie vers des sites tiers, notamment ceux des clients et les profils GitHub, LinkedIn et Twitter. Leur contenu et
+					leurs pratiques ne relèvent pas de la responsabilité de l’éditeur.
+				</p>
+
+				<h2>Responsabilité</h2>
+				<p>
+					Les informations publiées sont fournies de bonne foi. Elles peuvent évoluer et ne constituent pas un engagement contractuel.
+				</p>
+
+				<h2>Droit applicable</h2>
+				<p>
+					Le site est soumis au droit français. En cas de litige, les tribunaux compétents sont ceux de Nantes.
+				</p>
+
+				<h2>Contact</h2>
+				<p>
+					Pour toute question relative au site ou à son contenu, vous pouvez écrire à
+					<a href={`mailto:${site.email}`}>{site.email}</a>.
+				</p>
+			</article>
+
+			<aside class="lg:sticky lg:top-24 lg:self-start">
+				<dl class="border-t border-line text-sm">
+					<div class="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line py-3">
+						<dt class="text-ink-faint">Éditeur</dt>
+						<dd>{site.author}<br />Avior</dd>
+					</div>
+					<div class="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line py-3">
+						<dt class="text-ink-faint">Contact</dt>
+						<dd><a class="link break-all" href={`mailto:${site.email}`}>{site.email}</a></dd>
+					</div>
+					<div class="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line py-3">
+						<dt class="text-ink-faint">Hébergement</dt>
+						<dd>{legal.host.name}</dd>
+					</div>
+					<div class="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line py-3">
+						<dt class="text-ink-faint">Licence</dt>
+						<dd><a class="link" href={legal.licenseUrl} target="_blank" rel="noreferrer noopener">{legal.license}</a></dd>
+					</div>
+					<div class="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line py-3">
+						<dt class="text-ink-faint">Mise à jour</dt>
+						<dd>{updated}</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
 	</Container>
 </Layout>
