@@ -1,31 +1,32 @@
 ---
 title: "TCGdex, une API Pokémon utilisée tous les jours"
-category: "API open source"
+category: "API"
 summary: "Une API open source de plus de 22 000 cartes Pokémon JCC, utilisée par des développeurs et des collectionneurs."
-outcome: "Une API utilisée jusqu’à 1,6 milliard de fois par mois en 2026, disponible en 14 langues et servie par 8 serveurs répartis sur 3 continents."
+outcome: "Une API utilisée jusqu’à 1,6 milliard de fois par mois en 2026, disponible en 14 langues et servie par 8+ serveurs répartis sur 3 continents."
 description: "TCGdex est une API open source multilingue pour le Pokémon JCC : données de cartes, séries, images et SDK pour les développeurs."
-link:
-  href: https://tcgdex.net
-  rel: noreferrer noopener
-  text: Visiter TCGdex
-docs:
-  href: https://tcgdex.dev
+links:
+  - href: https://tcgdex.net
+    text: Visiter TCGdex
+    rel: ''
+  - href: https://tcgdex.dev
+    text: Documentation
+    rel: ''
 image: ./og-2026.webp
 cover: ./homepage-2026.webp
 coverAlt: "Page d’accueil de TCGdex"
 created: 2020-01-28
-role: "Conception et développement"
+role: "Conception, développement & Maintenance"
 hosting: "Avior · 8 serveurs sur 3 continents"
 year: "depuis 2020"
 stack:
   - TypeScript
-  - Node.js
   - GraphQL
-  - REST
-  - SDK
-  - nginx
+  - REST API
   - GeoDNS
+  - Infrastructure
   - Load balancing
+  - Scrapping
+  - Terminal UI
 featured: true
 order: 1
 ---
@@ -34,17 +35,19 @@ import TrafficChart from '../../../components/global/TrafficChart.astro'
 
 ## Le contexte
 
+J'avais recommancé à collectioner les cartes Pokémon dans mon coin, mais après un certains temps j'ai sohaiter mettre en place un logiciel de suivi. Après plusieurs recherches il n'y avait pas de source pour les cartes française.
+
 Les données du Pokémon JCC étaient éparpillées entre des sites communautaires, des bases incomplètes et des formats difficiles à exploiter. J’ai commencé TCGdex pour avoir une source unique : cartes, séries, illustrations, traductions et métadonnées.
 
 Le projet est open source. Il sert surtout à des développeurs qui construisent des outils, et parfois à des collectionneurs qui cherchent une carte précise.
 
 ## Mon rôle
 
-J’ai porté le projet de bout en bout : collecte et normalisation des données, modélisation, conception de l’API, développement des SDK, documentation et animation de la communauté.
+J’ai porté le projet de bout en bout : collecte et normalisation des données, modélisation, conception de l’API, développement des SDK, documentation, hébergement et animation de la communauté.
 
 ## Approche technique
 
-L’API existe en REST et en GraphQL, avec des SDK TypeScript et Kotlin. REST suffit pour la plupart des intégrations ; GraphQL évite de récupérer des champs inutiles.
+L’API existe en REST et en GraphQL, avec des SDK dans plusieurs languages de programmation (TypeScript, Kotlin, Python, Rust, [...](https://tcgdex.dev/sdks)). l'API REST suffit pour la plupart des intégrations, GraphQL sert au grosses requètes et évite de récupérer des champs inutiles.
 
 La documentation complète, les SDK et les exemples sont disponibles sur [tcgdex.dev](https://tcgdex.dev).
 
@@ -52,46 +55,62 @@ Les images existent en plusieurs formats. Le plus gros du travail a été de gar
 
 ![Documentation de l’API TCGdex](./api-2026.webp)
 
+## Récupération de donnée et validation
+
+L'un des point fort est la récupération de donnée.
+
+J'ai développé pour TCGdex un scrapper utilisable en ligne de commande qui me permet rapidement et facilement d'aller sur certains sites récupérer des données.
+
+Chaque donnée est ensuite comparé avec les infos existante dans la base de donnée, proposé & accepté avec ou sans modification ou refusé par l'utilisateur de façon intéractive.
+
+![Scrapper screen with the diff between two values of a field](./scrapper-screen.png)
+
 ## Infrastructure et montée en charge
 
-TCGdex est un service. Il doit répondre quand le trafic monte, pas seulement quand tout va bien. L’infrastructure repose sur **8 serveurs répartis sur 3 continents**, avec un point d’entrée unique et une répartition géographique du trafic.
+En plus de fournir un logiciel utilisable en local, TCGdex est aussi disponible en SaaS (Software as a Service). Il doit répondre quand le trafic monte, pas seulement quand tout va bien. L’infrastructure repose sur **8+ serveurs répartis sur les 3 continents majeurs**, avec un point d’entrée unique et une répartition géographique du trafic.
 
 <div class="infra-grid">
 	<div class="infra-card">
 		<p class="infra-region">Amérique du Nord</p>
 		<p class="infra-place">Canada</p>
+		<p class="infra-place">États Unis</p>
+		<p class="infra-place">Brésil</p>
 	</div>
 	<div class="infra-card">
 		<p class="infra-region">Europe</p>
 		<p class="infra-place">France</p>
+		<p class="infra-place">Allemagne</p>
+		<p class="infra-place">Royaume Unis</p>
 	</div>
 	<div class="infra-card">
 		<p class="infra-region">Asie</p>
 		<p class="infra-place">Singapour</p>
+		<p class="infra-place">Japon</p>
+		<p class="infra-place">Australie</p>
 	</div>
 </div>
 
-Le trafic est dirigé vers la région la plus proche grâce au **GeoDNS**, puis réparti entre les serveurs par un **reverse proxy** et du **load balancing**. Les assets sont servis séparément de l’API, ce qui permet de scaler les deux parties indépendamment et d’absorber les pics sans dégrader les temps de réponse.
+Le trafic est dirigé vers la région la plus proche grâce a du **GeoDNS**, puis réparti entre les serveurs à travers un **reverse proxy** équipé d'un **load balancer**. Les assets sont servis séparément de l’API, ce qui permet de scaler les deux parties indépendamment et d’absorber les pics sans dégrader les temps de réponse.
 
-Côté hébergement et exploitation, je gère les serveurs au quotidien : déploiements, mises à jour, supervision, sauvegardes et diagnostic des incidents. Ce travail ne se voit pas, mais sans lui l’API ne tient pas.
+Côté hébergement et exploitation, je gère l'infrastructure au quotidien grace à **Docker** : déploiements, mises à jour, supervision, sauvegardes et diagnostic des incidents. Ce travail ne se voit pas, mais sans lui l’API ne tiendrais pas la charge.
 
 ## Résultat
 
-Entre janvier et novembre 2026, TCGdex a servi **près de 9 milliards de requêtes**, API et assets confondus. Le service dépasse le milliard de requêtes par mois depuis septembre 2026. L’API sert des développeurs indépendants, des bots et des applications autour du Pokémon JCC.
+En 2026, TCGdex a servi **plus de 9 milliards de requêtes**, API et assets confondus. Le service dépasse le milliard de requêtes par mois depuis septembre 2026. L’API sert des développeurs indépendants, des bots et des applications autour du Pokémon JCC.
 
 ## Trafic
 
 <TrafficChart
-	total={8985637116}
+	total={9525000000}
 	years={[
-		{ year: '2020', value: 200000 },
-		{ year: '2021', value: 2400000 },
-		{ year: '2022', value: 7200000 },
-		{ year: '2023', value: 13940000 },
-		{ year: '2024', value: 46565524 },
-		{ year: '2025', value: 455957202 },
-		{ year: '2026', value: 8985637116 }
+		{ year: '2020', value: 195000 },
+		{ year: '2021', value: 2000000 },
+		{ year: '2022', value: 7000000 },
+		{ year: '2023', value: 14000000 },
+		{ year: '2024', value: 47000000 },
+		{ year: '2025', value: 455000000 },
+		{ year: '2026', value: 8900000000 }
 	]}
 />
 
-Ce que j’ai le plus appris sur TCGdex, c’est la maintenance. Les données changent, les sources cassent, et il faut que les clients ne s’en aperçoivent pas.
+TCGdex est aujourd'hui mon playground de la gestion API, entre gérer le scaling général, la rapidité de réponse au requettes, l'uptime du réseau et les nouvelle technologies de communication API.

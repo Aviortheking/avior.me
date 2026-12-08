@@ -1,6 +1,8 @@
 ---
 title: Agence côté Particuliers de Mortagne-sur-Sèvre
-site: https://www.sevrecholetais.immo
+links:
+  - href: https://www.sevrecholetais.immo
+    text: Site du client
 summary: Un logiciel pour récupérer les annonces immobilières sans ressaisie.
 sector: Immobilier
 missions:
@@ -11,6 +13,8 @@ order: 1
 logo:
   src: ./logo.png
   invert: true
+cover: ./site.png
+coverAlt: page du site de récupération
 ---
 
 ## Le besoin

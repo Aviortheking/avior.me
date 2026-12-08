@@ -1,26 +1,35 @@
 ---
 title: Nasap3D
-site: https://www.nasap3d.com
-summary: Une boutique de modèles 3D passée de Wix à un développement sur mesure.
+links: 
+  - href: https://nasap3d.com
+    text: Voir le site
+summary: Une boutique de modèles 3D.
 sector: Impression 3D
 missions:
   - Refonte du site
-  - Paiement automatique
   - Maintenance
   - Hébergement
 order: 2
 logo:
   src: ./logo.png
   invert: true
+cover: ./site.png
+coverAlt: Page d'accueil du site
 ---
 
 ## Le besoin
 
-Le site existait sur Wix. Pour vendre des modèles 3D en automatique et garder la main sur le code, il fallait une base plus adaptée.
+Nasap3D m'as contacté pour migrer leur site depuis la platforme Wix à un développement spécialisé afin de gagner en performance et de refaire de zéro le SEO de leur site internet.
 
 ## Ce que j’ai fait
 
-J’ai reconstruit le site en développement sur mesure, avec un parcours d’achat et une solution de paiement automatique pour les modèles 3D. J’assure ensuite la maintenance et l’hébergement.
+J’ai reconstruit le site en développement sur mesure, avec une évolution mineure du design et un travail énorme sur le SEO du site. j'en ai assuré par la suite la maintenance et l’hébergement.
+
+## La suite
+
+Après une continuité de l'évolution de son site, il a été choisis de le refaire, j'ai été en accompagnement sur la refonte de son nouveau site internet et aujourd'hui j'ai pour responsabilité son hébergement et la maintenance indirect.
+
+![le site en v2](./site-v2.png)
 
 ## Ce que ça change
 

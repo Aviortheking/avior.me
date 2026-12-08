@@ -1,6 +1,7 @@
 ---
 title: La Fabrique de Mosaïque
-site: https://lafabmoz.com
+links: 
+  - href: https://lafabmoz.com
 summary: Hébergement, maintenance WordPress et accompagnement SEO.
 sector: Artisanat
 missions:
@@ -11,6 +12,8 @@ order: 4
 logo:
   src: ./logo.png
   invert: true
+cover: ./site.png
+coverAlt: page d'accueil du site lafabmoz.fr
 ---
 
 ## Le besoin

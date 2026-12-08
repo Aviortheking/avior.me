@@ -9,21 +9,20 @@ export interface Props {
 
 const { total, years } = Astro.props
 
+const suffixes = ['', 'k', 'M', 'Md']
+
 const formatValue = (value: number) => {
-	if (value >= 1_000_000_000) {
-		const billions = value / 1_000_000_000
-		const rounded = billions >= 10 ? Math.round(billions) : Number(billions.toFixed(1))
-		return `${rounded.toString().replace('.', ',')} Md`
+	const str = value.toString()
+	const size = str.length
+	let remain = size % 3
+	let count = Math.trunc(size / 3)
+	if (remain === 0) {
+		remain = 3
+		count -= 1
 	}
-	if (value >= 1_000_000) {
-		const millions = value / 1_000_000
-		const rounded = millions >= 10 ? Math.round(millions) : Number(millions.toFixed(1))
-		return `${rounded.toString().replace('.', ',')} M`
-	}
-	if (value >= 1_000) {
-		return `${Math.round(value / 1_000)} k`
-	}
-	return Math.round(value).toString()
+	const first = str.slice(0, remain)
+
+	return `${first} ${suffixes[count]}`
 }
 
 const max = Math.max(...years.map((year) => year.value))
@@ -31,13 +30,12 @@ const height = (value: number) => Math.max(3, Math.cbrt(value / max) * 100)
 ---
 
 <figure class="mt-6 border border-line bg-surface-strong p-5 sm:p-7">
-	<div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
-		<div>
-			<p class="label">Requêtes servies en 2026</p>
-			<p class="mt-2 text-[clamp(2.4rem,5vw,3.8rem)] leading-none tracking-[-0.045em]">{formatValue(total)}</p>
-			<p class="mt-2 text-sm text-ink-soft">API et assets · depuis 2020</p>
+	<div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-2">
+		<div class="label flex flex-row justify-between w-full">
+			<p>Requêtes servies depuis le début</p>
+			<p>API et assets · depuis février 2020</p>
 		</div>
-		<p class="text-sm text-ink-faint">Requêtes par an<br />depuis 2020</p>
+		<p class="mt-2 mb-0 text-[clamp(2.4rem,5vw,3.8rem)] leading-none tracking-[-0.045em]">{formatValue(total)}</p>
 	</div>
 
 	<div

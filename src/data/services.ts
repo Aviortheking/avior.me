@@ -20,14 +20,14 @@ export const services: Array<Service> = [
 			'Imports et reprises de données',
 			'Documentation et passation'
 		],
-		outcome: 'Un outil que vos équipes utilisent vraiment, et que je peux reprendre dans deux ans.'
+		outcome: 'Un outil que vos équipes utilisent vraiment, et qui ce développe sur le long terme.'
 	},
 	{
 		slug: 'api-integrations',
 		title: 'API et intégrations',
 		tagline: 'Faire circuler les données entre vos outils sans ressaisie.',
 		description:
-			'Je crée des API, des SDK et des connecteurs. Le travail inclut les cas d’erreur, la documentation et les tests, pas seulement le chemin heureux.',
+			'Je crée des API, des SDK, des scrappeurs et des connecteurs. Le travail inclut les cas d’erreur, la documentation et les tests, pas seulement le chemin heureux.',
 		deliverables: [
 			'Conception des échanges et des formats',
 			'Documentation et exemples',
@@ -48,21 +48,21 @@ export const services: Array<Service> = [
 			'Administration simple à utiliser',
 			'Référencement, performance et accessibilité'
 		],
-		outcome: 'Un site que vous pouvez mettre à jour sans dépendre de moi.'
+		outcome: 'Un site que vous pouvez gérer sans dépendre de moi.'
 	},
 	{
 		slug: 'maintenance-hebergement',
 		title: 'Maintenance et hébergement',
 		tagline: 'Les serveurs restent en ligne, les sauvegardes tournent, les mises à jour sont faites.',
 		description:
-			'Je gère des serveurs, des déploiements et des architectures réparties : load balancing, reverse proxy, GeoDNS. TCGdex tourne sur 8 serveurs dans 3 pays. Le même type de suivi peut s’appliquer à votre projet.',
+			'Je gère des serveurs, des déploiements et des architectures réparties : load balancing, reverse proxy, GeoDNS. J\'ai aujourd\'hui 8 serveurs dans plusieurs pays dont vous pourrez profiter pour votre platforme.',
 		deliverables: [
 			'Hébergement et infrastructure multi-région',
 			'Load balancing, reverse proxy et GeoDNS',
 			'Surveillance, sauvegardes et mises à jour',
 			'Interventions et petites évolutions'
 		],
-		outcome: 'Un service suivi, et quelqu’un qui répond quand ça tombe.'
+		outcome: 'Un service suivi, scalé selon votre besoin, et quelqu’un qui répond quand ça tombe.'
 	}
 ]
 
@@ -139,7 +139,7 @@ export const faq: Array<FaqItem> = [
 	{
 		question: 'Comment se passe le paiement ?',
 		answer:
-			'Un acompte au démarrage, puis la facturation suit l’avancement. Les modalités sont dans le devis.'
+			'Un acompte au démarrage, puis la facturation suit l’avancement.'
 	},
 	{
 		question: 'Reprenez-vous un projet existant ?',
@@ -149,6 +149,6 @@ export const faq: Array<FaqItem> = [
 	{
 		question: 'Proposez-vous l’hébergement ?',
 		answer:
-			'Oui. Je peux héberger et superviser le site, ou vous laisser la main si vous préférez. Dans les deux cas, je documente l’installation.'
+			'Oui. Je peux héberger et superviser le site, ou vous laisser la main si vous préférez.'
 	}
 ]

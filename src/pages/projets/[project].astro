@@ -20,8 +20,8 @@ export async function getStaticPaths() {
 
 const { project, projects } = Astro.props
 const { Content } = await render(project)
-const { title, seoTitle, category, summary, outcome, description, role, year, stack, cover, coverAlt, image, created, updated, link, docs } = project.data
-const sidebarLink = docs ?? link
+const { title, seoTitle, category, summary, outcome, description, role, year, stack, cover, coverAlt, image, created, updated, link, links, docs } = project.data
+const sidebarLinks = links
 
 const currentIndex = projects.findIndex((item) => item.id === project.id)
 const nextProject = projects[(currentIndex + 1) % projects.length] ?? project
@@ -149,28 +149,21 @@ const jsonLd = graph([
 					</div>
 				)}
 
-				{project.id === 'tcgdex' && (
-					<div class="mt-8 border-t border-line pt-5">
-						<p class="label">Infrastructure</p>
-						<p class="mt-2 text-sm leading-6 text-ink-soft">8 serveurs · 3 continents</p>
-						<p class="mt-1 text-xs leading-5 text-ink-faint">
-							Canada · France · Singapour<br />
-							GeoDNS · Reverse proxy · Load balancing
-						</p>
-					</div>
-				)}
-
-				{sidebarLink && (
-					<a
-						href={sidebarLink.href}
-						target={docs ? '_blank' : (link?.target ?? '_blank')}
-						rel={docs ? 'noreferrer noopener' : (link?.rel ?? 'noreferrer noopener')}
-						class="mt-8 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
-					>
-						{docs?.text ?? 'Voir le projet'}
-						<ExternalLink class="size-3.5" aria-hidden="true" />
-					</a>
-				)}
+				<div class="mt-8">
+					{sidebarLinks?.map((link) => (
+						<div>
+							<a
+								href={link.href}
+								target={link?.target ?? '_blank'}
+								rel={(link?.rel ?? 'noopener') || undefined}
+								class="mb-2 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+							>
+								{link?.text ?? 'Voir le projet'}
+								<ExternalLink class="size-3.5" aria-hidden="true" />
+							</a>
+						</div>
+					))}
+				</div>
 			</aside>
 		</div>
 

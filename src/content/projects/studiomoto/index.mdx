@@ -1,22 +1,21 @@
 ---
 title: "Studiomoto, le référencement des événements moto"
 category: "Plateforme événementielle"
-summary: "Une plateforme de référencement d'événements moto en France, développée avec l'agence Spideer pour le design."
+summary: "Une plateforme de référencement d'événements moto en France, développée en collaboration avec l'agence Spideer."
 outcome: "Une plateforme qui a référencé les événements moto partout en France, avec recherche par date, région et type, et contribution directe des organisateurs."
-description: "Studiomoto référençait les événements moto en France : recherche par date, région et type, contribution des organisateurs et design par l’agence Spideer."
+description: "Studiomoto référençait les événements moto en France : recherche par date, région et type, contribution des organisateurs."
 image: ./og.png
 cover: ./accueil.png
 coverAlt: "Page d’accueil de Studiomoto"
 created: 2018-09-10
 updated: 2021-04-29
-role: "Développement"
-hosting: "Avior · 2018–2023"
-year: "2018 – 2023"
+role: "Développement, Hébergement et Maintenance"
+hosting: "Avior · 2018–2021"
+year: "2018 – 2021"
 stack:
   - Next.js
   - TypeScript
   - MongoDB
-  - Firebase
   - Docker
 featured: true
 order: 2
@@ -24,21 +23,31 @@ order: 2
 
 ## Le contexte
 
-Les événements moto en France étaient éparpillés entre des forums, des pages Facebook et des agendas locaux. J’ai commencé Studiomoto pour arrêter de chercher les mêmes dates dans trois endroits différents.
+Les événements moto en France étaient éparpillés entre des forums, des pages Facebook et des agendas locaux. Avec l'agence Spideer, nous avons commencé Studiomoto pour arrêter de chercher les mêmes dates dans trois endroits différents.
 
-Le design a été confié à l’agence Spideer, avec qui j’ai travaillé en binôme sur la partie technique.
+Le design et la gestion de la platforme a été confié à l’agence Spideer, avec qui j’ai travaillé en binôme sur la partie technique.
 
 ## Mon rôle
 
-J’ai développé la plateforme : modèle de données, API, back-office, moteur de recherche et déploiement. Le design et la direction artistique ont été réalisés par l’agence Spideer.
+J’ai développé la plateforme : modèle de données, API, back-office, moteur de recherche et déploiement. Le design, la gestion et la direction artistique ont été réalisés par l’agence Spideer.
 
-J’ai également assuré l’hébergement et la maintenance de la plateforme jusqu’à son arrêt, en 2023.
+J’ai également assuré l’hébergement et la maintenance de la plateforme jusqu’à son arrêt, en 2021.
 
 ## Approche technique
 
-La plateforme reposait sur Next.js et TypeScript, avec MongoDB pour les données et Firebase pour certains services. Le moteur de recherche permettait de filtrer les événements par date, région et type.
+La plateforme reposait sur Next.js et TypeScript et avec MongoDB pour les données. Le moteur de recherche permettait de filtrer les événements par date, région et type.
 
-Les organisateurs pouvaient proposer leurs propres événements, avec les informations pratiques, les tarifs et les liens utiles. La modération et la qualité des données ont pris autant de temps que le développement.
+Les organisateurs pouvaient proposer leurs propres événements, avec les informations pratiques, les tarifs et les liens utiles. La modération et la qualité des données étant validé pour chaque évenements.
+
+![Recherche d’événements sur Studiomoto](./event.png)
+
+## La recherche
+
+L'un des points central de la platforme était le moteur de recherche.
+
+![Recherche d’événements sur Studiomoto](./regions.png)
+
+Elle devait être à la fois simple et puissante, pour cela nous avons utilisé notamment la localisation de l'utilisateur afin de pouvoir rapidement lui proposer des évènements proche de chez lui, il pouvait en plus mettre des évènements en favoris afin de pouvoir retrouver les nouveaux évenements du meme groupe en premier lieu.
 
 ![Recherche d’événements sur Studiomoto](./recherche.png)
 
@@ -46,4 +55,4 @@ Les organisateurs pouvaient proposer leurs propres événements, avec les inform
 
 Studiomoto a été utilisé par la communauté motarde française. La plateforme référençait les rassemblements, salons, compétitions et autres manifestations à travers le pays.
 
-Le projet s’est arrêté en 2023.
+Le projet s’est arrêté en 2021, à cause notamment du COVID qui à réduis la quantité d'évènement et l'intérêt des contributeurs.

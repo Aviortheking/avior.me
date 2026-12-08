@@ -1,6 +1,6 @@
-import { defineCollection } from 'astro:content'
-import { z } from 'astro/zod'
 import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
+import { defineCollection } from 'astro:content'
 
 const stripIndex = ({ entry }: { entry: string }) =>
 	entry.replace(/\/index\.(md|mdx)$/, '').replace(/\.(md|mdx)$/, '')
@@ -30,18 +30,21 @@ const projects = defineCollection({
 			image: image().optional(),
 			featured: z.boolean().default(false),
 			order: z.number().default(0),
+			links: z.array(
+				z
+					.object({
+						href: z.string(),
+						rel: z.string().optional(),
+						text: z.string().optional(),
+						target: z.string().optional()
+					})
+			).optional(),
 			link: z
 				.object({
 					href: z.string(),
 					rel: z.string().optional(),
 					text: z.string().optional(),
 					target: z.string().optional()
-				})
-				.optional(),
-			docs: z
-				.object({
-					href: z.string(),
-					text: z.string().optional()
 				})
 				.optional(),
 			draft: z.boolean().default(false)
@@ -57,7 +60,17 @@ const clients = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			site: z.string(),
+			links: z.array(
+				z
+					.object({
+						href: z.string(),
+						rel: z.string().optional(),
+						text: z.string().optional(),
+						target: z.string().optional()
+					})
+			).optional(),
+			cover: image().optional(),
+			coverAlt: z.string().optional(),
 			summary: z.string().optional(),
 			sector: z.string().optional(),
 			missions: z.array(z.string()).default([]),

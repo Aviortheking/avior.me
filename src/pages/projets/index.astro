@@ -42,14 +42,13 @@ const jsonLd = graph([
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Projets' }]} />
 
 		<PageHeader
-			label="Projets"
 			title="Ce que j’ai construit."
-			intro="Le besoin, ce que j’ai fait, ce que ça a changé. Des projets pour des clients à Nantes et ailleurs, avec les détails techniques quand ils servent."
+			intro="Le besoin, ce que j’ai fait, ce que ça a changé. Des projets pour des clients de Nantes jusqu'à l'international, avec les détails techniques quand ils servent."
 		/>
 
 		<ProjectIndex projects={projects} />
 
-		<p class="mt-10 max-w-xl text-sm leading-6 text-ink-faint">
+		<p class="mt-10 max-w-xl text-sm leading-6 text-ink-faint italic">
 			D’autres projets sont sous accord de confidentialité. Je peux en parler de vive voix.
 		</p>
 	</Container>
@@ -59,7 +58,7 @@ const jsonLd = graph([
 			<SectionHeading
 				eyebrow="Open source"
 				title="Autres réalisations"
-				description="Des outils et bibliothèques que je publie en open source, à côté des projets clients."
+				description="Des outils, sites et bibliothèques que je publie en open source, en plus des projets principaux."
 			/>
 
 			<div class="mt-8 border-t border-line">
@@ -83,7 +82,7 @@ const jsonLd = graph([
 					<ArrowUpRight class="size-3.5" aria-hidden="true" />
 				</a>
 				<a class="link inline-flex items-center gap-1" href="https://github.com/dzeiocom" target="_blank" rel="noreferrer noopener">
-					GitHub · dzeiocom
+					GitHub · Dzeio
 					<ArrowUpRight class="size-3.5" aria-hidden="true" />
 				</a>
 				<a class="link inline-flex items-center gap-1" href="https://github.com/tcgdex" target="_blank" rel="noreferrer noopener">

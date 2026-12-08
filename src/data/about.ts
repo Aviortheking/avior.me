@@ -24,18 +24,18 @@ export const timeline: Array<TimelineEntry> = [
 		highlights: ['14 langues', '1,6 Md requêtes/mois', '8 serveurs · 3 continents']
 	},
 	{
-		period: '2018 – 2023',
+		period: '2018 – 2021',
 		title: 'Studiomoto',
 		subtitle: 'Plateforme événementielle',
 		description: 'Référencement d’événements moto en France, avec recherche par date, région et type.',
 		highlights: ['Next.js', 'MongoDB', 'Design Spideer']
 	},
 	{
-		period: '2022 – 2023',
-		title: 'FI3D',
-		subtitle: 'Comparateur de données',
-		description: 'Un comparateur de filaments 3D FDM, construit à partir de fiches produits récupérées sur plusieurs sites.',
-		highlights: ['Next.js', 'Collecte', 'Comparaison']
+		period: 'depuis 2019',
+		title: 'Aptatio',
+		subtitle: 'Entreprise Nantaise d\'ingénieurie et de design produit',
+		description: 'Je travail aussi en tant que Responsable Développement Logiciel pour l\'entreprise Aptatio.',
+		highlights: ['Astro', 'Tauri', 'VR', '3D']
 	}
 ]
 
@@ -47,11 +47,11 @@ export interface SkillGroup {
 export const skillGroups: Array<SkillGroup> = [
 	{
 		label: 'Langages',
-		items: ['TypeScript / JavaScript', 'Kotlin', 'C++', 'Python', 'Java', 'Go']
+		items: ['TypeScript / JavaScript', 'Kotlin / Java', 'Python']
 	},
 	{
 		label: 'Web & mobile',
-		items: ['Astro', 'Next.js', 'React Native', 'Electron', 'Android']
+		items: ['Astro', 'Next.js', 'Tauri', 'Android']
 	},
 	{
 		label: 'Embarqué & données',
@@ -59,11 +59,11 @@ export const skillGroups: Array<SkillGroup> = [
 	},
 	{
 		label: 'Infrastructure',
-		items: ['Linux', 'nginx', 'Docker', 'GeoDNS', 'Load balancing', 'Reverse proxy', 'Supervision']
+		items: ['Linux', 'Traefik', 'nginx', 'Docker', 'GeoDNS', 'Load balancing', 'Reverse proxy']
 	},
 	{
 		label: 'Outils & méthode',
-		items: ['Git', 'Vite', 'Gestion de projet', 'Encadrement']
+		items: ['Git', 'Gestion de projet', 'Encadrement']
 	}
 ]
 
