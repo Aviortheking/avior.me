@@ -92,7 +92,7 @@ docker run --rm -p 3000:3000 avior.me
 
 `nginx.conf` handles clean URLs (`trailingSlash: 'never'`), security headers, compression, long-lived asset caching and the Plausible proxy. The container listens on port `3000`.
 
-CI (`.github/workflows/build_and_check.yml`) type-checks, runs unit and end-to-end tests, builds, and publishes the image to `git.dzeio.com/avior/avior.me` on pushes and tags.
+CI (`.github/workflows/build_and_check.yml`) builds and publishes the Docker image to `git.dzeio.com/avior/avior.me` on pushes and tags.
 
 ### The private CV
 
