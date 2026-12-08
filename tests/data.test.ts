@@ -3,6 +3,16 @@ import { legal, navigation, site, socials } from '../src/data/site'
 import { engagements, faq, processSteps, services } from '../src/data/services'
 import { skillGroups, timeline, values } from '../src/data/about'
 import { otherProjects } from '../src/data/other-projects'
+import {
+	businessSchema,
+	faqSchema,
+	graph,
+	personSchema,
+	schemaIds,
+	serviceSchema,
+	webPageSchema,
+	websiteSchema
+} from '../src/data/schema'
 
 describe('site', () => {
 	test('exposes a valid canonical URL', () => {
@@ -22,6 +32,42 @@ describe('site', () => {
 		expect(site.lang).toBe('fr')
 		expect(site.locale).toBe('fr_FR')
 		expect(site.description.length).toBeGreaterThan(60)
+	})
+
+	test('targets local searches in Nantes', () => {
+		expect(site.title.toLowerCase()).toContain('nantes')
+		expect(site.description.toLowerCase()).toContain('nantes')
+		expect(site.city).toBe('Nantes')
+	})
+
+	test('exposes a coherent local business schema', () => {
+		expect(businessSchema['@type']).toBe('ProfessionalService')
+		expect(businessSchema['@id']).toBe(schemaIds.business)
+		expect(businessSchema.address.addressLocality).toBe('Nantes')
+		expect(businessSchema.areaServed).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'Nantes' })]))
+		expect(businessSchema.founder).toEqual({ '@id': schemaIds.person })
+		expect(personSchema.worksFor).toEqual({ '@id': schemaIds.business })
+		expect(websiteSchema.inLanguage).toBe('fr-FR')
+		expect(websiteSchema.publisher).toEqual({ '@id': schemaIds.business })
+	})
+
+	test('builds service, FAQ and page schemas', () => {
+		const service = serviceSchema(services[0]!)
+		expect(service['@type']).toBe('Service')
+		expect(service.provider).toEqual({ '@id': schemaIds.business })
+		expect(service.areaServed).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'Nantes' })]))
+
+		const faqPage = faqSchema(faq, '/services')
+		expect(faqPage['@id']).toBe('https://avior.me/services#faq')
+		expect(faqPage.mainEntity).toHaveLength(faq.length)
+
+		const page = webPageSchema('/contact', 'Contact', 'Description')
+		expect(page['@id']).toBe('https://avior.me/contact#webpage')
+		expect(page.about).toEqual({ '@id': schemaIds.business })
+
+		const graphData = graph([businessSchema, websiteSchema])
+		expect(graphData['@context']).toBe('https://schema.org')
+		expect(graphData['@graph']).toHaveLength(2)
 	})
 })
 

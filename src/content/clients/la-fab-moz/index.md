@@ -15,7 +15,7 @@ logo:
 
 ## Le besoin
 
-La Fabrique de Mosaïque crée des mosaïques sur mesure pour des hôtels, des restaurants et des marques. Le site WordPress devait rester à jour, évoluer au fil des besoins et mieux convertir les visiteurs en demandes.
+La Fabrique de Mosaïque, à Nantes, crée des mosaïques sur mesure pour des hôtels, des restaurants et des marques. Le site WordPress devait rester à jour, évoluer au fil des besoins et mieux convertir les visiteurs en demandes.
 
 ## Ce que j’ai fait
 

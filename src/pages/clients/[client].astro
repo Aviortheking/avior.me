@@ -7,6 +7,8 @@ import Container from 'components/global/Container.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { getClients } from 'lib/content'
+import { businessSchema, graph, personSchema, schemaIds, websiteSchema } from 'data/schema'
+import { site as appSite } from 'data/site'
 
 export async function getStaticPaths() {
 	const clients = await getClients()
@@ -23,22 +25,27 @@ const { title, site, summary, sector, missions, logo } = client.data
 const currentIndex = clients.findIndex((item) => item.id === client.id)
 const nextClient = clients[(currentIndex + 1) % clients.length] ?? client
 
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Article',
-	headline: title,
-	description: summary,
-	about: sector,
-	url: `https://avior.me/clients/${client.id}`,
-	author: {
-		'@type': 'Person',
-		name: 'Florian Bouillon',
-		url: 'https://avior.me/about'
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	{
+		'@type': 'Article',
+		'@id': `${appSite.url}/clients/${client.id}#article`,
+		headline: title,
+		description: summary,
+		about: sector,
+		url: `${appSite.url}/clients/${client.id}`,
+		image: `${appSite.url}${appSite.ogImage}`,
+		author: { '@id': schemaIds.person },
+		publisher: { '@id': schemaIds.business },
+		inLanguage: 'fr-FR',
+		isPartOf: { '@id': schemaIds.website }
 	}
-}
+])
 ---
 
-<Layout title={`${title} · Client · Avior`} description={summary ?? title} jsonLd={jsonLd}>
+<Layout title={`${title} · Avior`} description={summary ?? title} type="article" jsonLd={jsonLd}>
 	<Container class="pb-16">
 		<Breadcrumb
 			items={[

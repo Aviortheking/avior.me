@@ -8,6 +8,7 @@ import PageHeader from 'components/global/PageHeader.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { Check, Globe, LayoutDashboard, LifeBuoy, Plug } from '@lucide/astro'
 import { engagements, faq, processSteps, services } from 'data/services'
+import { businessSchema, faqSchema, graph, personSchema, serviceSchema, webPageSchema, websiteSchema } from 'data/schema'
 import { site } from 'data/site'
 
 const serviceIcons = {
@@ -17,45 +18,23 @@ const serviceIcons = {
 	'maintenance-hebergement': LifeBuoy
 } as const
 
-const jsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'ProfessionalService',
-		name: 'Avior',
-		url: 'https://avior.me/services',
-		description: 'Développement de sites, applications métier, API et maintenance par Florian Bouillon.',
-		areaServed: 'FR',
-		hasOfferCatalog: {
-			'@type': 'OfferCatalog',
-			name: 'Services Avior',
-			itemListElement: services.map((service) => ({
-				'@type': 'Offer',
-				itemOffered: {
-					'@type': 'Service',
-					name: service.title,
-					description: service.description
-				}
-			}))
-		}
-	},
-	{
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: faq.map((item) => ({
-			'@type': 'Question',
-			name: item.question,
-			acceptedAnswer: {
-				'@type': 'Answer',
-				text: item.answer
-			}
-		}))
-	}
-]
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema(
+		'/services',
+		'Services · Création de site web à Nantes · Avior',
+		'Sites, applications métier, API et maintenance à Nantes. Le détail des prestations, la méthode et les tarifs d’Avior.'
+	),
+	...services.map(serviceSchema),
+	faqSchema(faq, '/services')
+])
 ---
 
 <Layout
-	title="Services · Avior"
-	description="Sites, applications métier, API et maintenance. Le détail des prestations et la méthode d’Avior."
+	title="Création de site web à Nantes · Services · Avior"
+	description="Sites, applications métier, API et maintenance à Nantes. Le détail des prestations, la méthode et les tarifs d’Avior."
 	jsonLd={jsonLd}
 >
 	<Container>
@@ -64,8 +43,13 @@ const jsonLd = [
 		<PageHeader
 			label="Services"
 			title="Ce que je fais, concrètement."
-			intro="Des sites, des applications et des outils pour des entreprises, des associations et des indépendants. Je fais le développement, la mise en ligne et la maintenance."
-		/>
+			intro="Des sites, des applications et des outils pour des entreprises, des associations et des indépendants. Je travaille depuis Nantes, en présentiel ou à distance."
+		>
+			<p class="mt-4 text-sm text-ink-soft">
+				Vous cherchez un site internet à Nantes ?
+				<a class="link ml-1" href="/creation-site-internet-nantes">Voir la page création de site à Nantes</a>.
+			</p>
+		</PageHeader>
 
 		<div class="mb-14 flex flex-col gap-4 border-l-2 border-accent bg-surface-strong px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
 			<p class="max-w-xl text-sm leading-6 text-ink-soft">

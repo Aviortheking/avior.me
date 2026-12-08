@@ -12,9 +12,10 @@ import ClientLink from 'components/global/ClientLink.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { getClients, getFeaturedProjects, getPosts } from 'lib/content'
 import { features } from 'data/features'
+import { businessSchema, graph, personSchema, webPageSchema, websiteSchema } from 'data/schema'
 import { processSteps, services } from 'data/services'
 import { timeline } from 'data/about'
-import { site, socials } from 'data/site'
+import { site } from 'data/site'
 
 const projects = await getFeaturedProjects(3)
 const featuredProject = projects[0]
@@ -37,29 +38,19 @@ const serviceIcons = {
 	'maintenance-hebergement': LifeBuoy
 } as const
 
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'ProfessionalService',
-	name: site.name,
-	description: site.description,
-	url: site.url,
-	email: site.email,
-	telephone: site.phone,
-	areaServed: 'FR',
-	founder: {
-		'@type': 'Person',
-		name: site.author,
-		url: `${site.url}/about`
-	},
-	sameAs: socials.filter((social) => social.external).map((social) => social.href)
-}
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema('/', site.title, site.description)
+])
 ---
 
 <Layout title={site.title} description={site.description} jsonLd={jsonLd}>
 	<section class="border-b border-line">
 		<Container class="pb-14 pt-10 sm:pb-20 sm:pt-14">
 			<div class="flex flex-wrap items-baseline justify-between gap-3 text-xs text-ink-faint">
-				<p>Florian Bouillon, développeur full stack indépendant</p>
+				<p><a class="transition-colors duration-150 hover:text-ink" href="/creation-site-internet-nantes">Florian Bouillon, développeur full stack à Nantes</a></p>
 				<p>
 					<span class="mr-1.5 inline-block size-1.5 rounded-full bg-online align-middle" aria-hidden="true"></span>
 					Disponible pour de nouveaux projets
@@ -83,6 +74,10 @@ const jsonLd = {
 					</div>
 
 					<p class="mt-6 text-sm text-ink-faint">Un appel de 30 minutes, sans engagement · Réponse sous 48 h ouvrées</p>
+
+					<p class="mt-2 text-sm text-ink-faint">
+						<a class="link text-accent" href="/creation-site-internet-nantes">Création de site internet à Nantes</a>
+					</p>
 
 					<p class="mt-8 text-sm text-ink-faint">
 						Envie d’en savoir plus sur mon parcours&nbsp;?

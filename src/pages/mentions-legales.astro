@@ -3,14 +3,23 @@ import Layout from 'layouts/Layout.astro'
 import Container from 'components/global/Container.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
 import PageHeader from 'components/global/PageHeader.astro'
+import { businessSchema, graph, personSchema, webPageSchema, websiteSchema } from 'data/schema'
 import { legal, site } from 'data/site'
 
 const updated = '8 décembre 2026'
+
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema('/mentions-legales', 'Mentions légales · Avior, développeur web à Nantes', 'Éditeur, hébergement, propriété intellectuelle, cookies et traitement des données personnelles du site avior.me.')
+])
 ---
 
 <Layout
-	title="Mentions légales · Avior"
+	title="Mentions légales · Avior, développeur web à Nantes"
 	description="Éditeur, hébergement, propriété intellectuelle, cookies et traitement des données personnelles du site avior.me."
+	jsonLd={jsonLd}
 >
 	<Container class="pb-20">
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Mentions légales' }]} />

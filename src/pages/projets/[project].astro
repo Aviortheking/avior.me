@@ -7,6 +7,8 @@ import Container from 'components/global/Container.astro'
 import Breadcrumb from 'components/global/Breadcrumb.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { formatMonthYear, getProjects } from 'lib/content'
+import { businessSchema, graph, personSchema, schemaIds, websiteSchema } from 'data/schema'
+import { site } from 'data/site'
 
 export async function getStaticPaths() {
 	const projects = await getProjects()
@@ -18,30 +20,37 @@ export async function getStaticPaths() {
 
 const { project, projects } = Astro.props
 const { Content } = await render(project)
-const { title, category, summary, outcome, description, role, year, stack, cover, coverAlt, image, created, updated, link, docs } = project.data
+const { title, seoTitle, category, summary, outcome, description, role, year, stack, cover, coverAlt, image, created, updated, link, docs } = project.data
 const sidebarLink = docs ?? link
 
 const currentIndex = projects.findIndex((item) => item.id === project.id)
 const nextProject = projects[(currentIndex + 1) % projects.length] ?? project
 
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'CreativeWork',
-	name: title,
-	description: summary,
-	dateCreated: created?.toISOString(),
-	dateModified: updated?.toISOString(),
-	author: {
-		'@type': 'Person',
-		name: 'Florian Bouillon',
-		url: 'https://avior.me/about'
-	},
-	url: `https://avior.me/projets/${project.id}`
-}
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	{
+		'@type': 'CreativeWork',
+		'@id': `${site.url}/projets/${project.id}#work`,
+		name: title,
+		description: summary,
+		dateCreated: created?.toISOString(),
+		dateModified: updated?.toISOString(),
+		author: { '@id': schemaIds.person },
+		creator: { '@id': schemaIds.person },
+		publisher: { '@id': schemaIds.business },
+		image: new URL(cover.src, site.url).href,
+		url: `${site.url}/projets/${project.id}`,
+		inLanguage: 'fr-FR',
+		keywords: stack.join(', '),
+		isPartOf: { '@id': schemaIds.website }
+	}
+])
 ---
 
 <Layout
-	title={`${title} · Avior`}
+	title={seoTitle ?? `${title} · Avior`}
 	description={description ?? summary}
 	image={image ?? cover}
 	imageAlt={coverAlt ?? title}

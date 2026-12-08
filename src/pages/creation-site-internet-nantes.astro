@@ -1,0 +1,219 @@
+---
+import { MapPin, UserRound, Wrench } from '@lucide/astro'
+import Layout from 'layouts/Layout.astro'
+import Container from 'components/global/Container.astro'
+import Section from 'components/global/Section.astro'
+import SectionHeading from 'components/global/SectionHeading.astro'
+import Breadcrumb from 'components/global/Breadcrumb.astro'
+import PageHeader from 'components/global/PageHeader.astro'
+import ButtonLink from 'components/global/ButtonLink.astro'
+import ContactCTA from 'components/global/ContactCTA.astro'
+import { processSteps, services } from 'data/services'
+import { businessSchema, faqSchema, graph, personSchema, schemaIds, serviceSchema, webPageSchema, websiteSchema } from 'data/schema'
+import { site } from 'data/site'
+
+const localFaq = [
+	{
+		question: 'Combien coûte un site internet à Nantes ?',
+		answer:
+			'Le prix dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation. Après un premier échange, je propose un périmètre et un devis clair, avant de commencer.'
+	},
+	{
+		question: 'Travaillez-vous uniquement à Nantes ?',
+		answer:
+			'Non. Je suis basé à Nantes et je me déplace volontiers dans la métropole. Pour les projets plus loin, tout se fait à distance, avec des points réguliers en visio.'
+	},
+	{
+		question: 'Pouvez-vous refaire un site existant ?',
+		answer:
+			'Oui. Je commence par regarder ce qui existe : contenu, code, hébergement, référencement. Ensuite, on décide entre une refonte complète et une amélioration progressive.'
+	},
+	{
+		question: 'Assurez-vous l’hébergement et la maintenance ?',
+		answer:
+			'Oui. Je peux héberger le site, surveiller les sauvegardes et faire les mises à jour. Vous pouvez aussi garder la main si vous préférez.'
+	}
+]
+
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema(
+		'/creation-site-internet-nantes',
+		'Création de site internet à Nantes · Avior',
+		'Création de sites internet à Nantes par Florian Bouillon, développeur web indépendant. Sites vitrines, refontes, applications métier et maintenance.'
+	),
+	{
+		'@type': 'Service',
+		'@id': `${site.url}/creation-site-internet-nantes#service`,
+		name: 'Création de site internet à Nantes',
+		serviceType: 'Création de site internet',
+		description:
+			'Conception et développement de sites internet à Nantes : sites vitrines, refontes, applications métier, intégration et maintenance.',
+		provider: { '@id': schemaIds.business },
+		areaServed: [
+			{ '@type': 'City', name: 'Nantes' },
+			{ '@type': 'AdministrativeArea', name: 'Loire-Atlantique' },
+			{ '@type': 'AdministrativeArea', name: 'Pays de la Loire' },
+			{ '@type': 'Country', name: 'France' }
+		],
+		url: `${site.url}/creation-site-internet-nantes`
+	},
+	...services.map(serviceSchema),
+	faqSchema(localFaq, '/creation-site-internet-nantes')
+])
+---
+
+<Layout
+	title="Création de site internet à Nantes · Avior"
+	description="Création de sites internet à Nantes par Florian Bouillon, développeur web indépendant. Sites vitrines, refontes, applications métier et maintenance."
+	jsonLd={jsonLd}
+>
+	<Container>
+		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Création de site internet à Nantes' }]} />
+
+		<PageHeader
+			label="Nantes"
+			title="Création de site internet à Nantes."
+			intro="Un site vitrine, une refonte ou un outil métier ? Je conçois et développe votre projet depuis Nantes, et je reste disponible après la mise en ligne."
+		>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<ButtonLink href="/contact" variant="primary" arrow>Parler de mon projet</ButtonLink>
+				<ButtonLink href="/services" variant="secondary">Voir les services</ButtonLink>
+			</div>
+		</PageHeader>
+	</Container>
+
+	<Section class="border-y border-line bg-surface-strong">
+		<Container>
+			<SectionHeading
+				eyebrow="À Nantes"
+				title="Un interlocuteur direct, du premier appel à la maintenance."
+				description="Pas d’agence, pas d’intermédiaire. Vous parlez à la personne qui conçoit et développe le site."
+			/>
+
+			<div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+				<div class="border-t border-line pt-5">
+					<UserRound class="size-5 text-accent" aria-hidden="true" />
+					<h3 class="mt-4 text-base font-medium">Un seul interlocuteur</h3>
+					<p class="mt-2 text-sm leading-6 text-ink-soft">
+						La personne qui répond au premier message est celle qui code, met en ligne et suit le projet ensuite.
+					</p>
+				</div>
+				<div class="border-t border-line pt-5">
+					<MapPin class="size-5 text-accent" aria-hidden="true" />
+					<h3 class="mt-4 text-base font-medium">À Nantes et alentours</h3>
+					<p class="mt-2 text-sm leading-6 text-ink-soft">
+						On peut se rencontrer dans la métropole. Pour le reste, les échanges se font à distance, sans perdre le fil.
+					</p>
+				</div>
+				<div class="border-t border-line pt-5">
+					<Wrench class="size-5 text-accent" aria-hidden="true" />
+					<h3 class="mt-4 text-base font-medium">Après la mise en ligne</h3>
+					<p class="mt-2 text-sm leading-6 text-ink-soft">
+						Hébergement, sauvegardes, mises à jour : je peux continuer à suivre le site, ou vous laisser la main.
+					</p>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section>
+		<Container>
+			<SectionHeading
+				eyebrow="Prestations"
+				title="Ce que je peux construire pour votre activité."
+				description="Un site vitrine pour présenter votre travail, une refonte pour repartir sur des bases saines, ou un outil pour remplacer les tableurs."
+			>
+				<ButtonLink slot="action" href="/projets" variant="ghost" arrow>Voir des exemples</ButtonLink>
+			</SectionHeading>
+
+			<div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+				{services.map((service) => (
+					<a href={`/services#${service.slug}`} class="group border-t border-line pt-5">
+						<h3 class="text-lg font-medium transition-colors duration-150 group-hover:text-accent">{service.title}</h3>
+						<p class="mt-2 max-w-md text-sm leading-6 text-ink-soft">{service.tagline}</p>
+						<p class="mt-3 text-sm text-accent">Voir le détail →</p>
+					</a>
+				))}
+			</div>
+		</Container>
+	</Section>
+
+	<Section class="border-y border-line bg-surface-muted">
+		<Container>
+			<SectionHeading
+				eyebrow="Méthode"
+				title="Comment se passe un projet."
+				description="Chaque projet démarre par un échange. Le reste avance par étapes visibles."
+			/>
+
+			<ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+				{processSteps.map((step) => (
+					<li class="border-t border-line pt-5">
+						<span class="text-xs text-ink-faint">{step.number}</span>
+						<h3 class="mt-3 text-base font-medium">{step.title}</h3>
+						<p class="mt-2 text-sm leading-6 text-ink-soft">{step.description}</p>
+					</li>
+				))}
+			</ol>
+		</Container>
+	</Section>
+
+	<Section>
+		<Container>
+			<div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+				<div>
+					<p class="label">Zone d’intervention</p>
+					<h2 class="heading-2 mt-3">Nantes, la métropole, et plus loin.</h2>
+				</div>
+				<div class="space-y-4 text-sm leading-6 text-ink-soft">
+					<p>
+						Je travaille avec des entreprises, des associations et des indépendants de Nantes et de la métropole. Un rendez-vous dans un
+						café, un atelier ou vos bureaux, et le projet avance.
+					</p>
+					<p>
+						J’accompagne par exemple <a class="link" href="/clients/la-fab-moz">La Fabrique de Mosaïque</a>, à Nantes, sur l’hébergement, la
+						maintenance et le SEO de son site.
+					</p>
+					<p>
+						Pour les clients hors de la région, tout se passe à distance : visio, partage d’écran, points réguliers. Le résultat et le suivi
+						sont les mêmes.
+					</p>
+					<p>
+						Vous avez déjà un site ? Je regarde ce qui est récupérable avant de proposer une refonte. Parfois, quelques corrections suffisent.
+					</p>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section class="border-t border-line">
+		<Container>
+			<div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+				<div>
+					<p class="label">FAQ</p>
+					<h2 class="heading-2 mt-3">Questions fréquentes</h2>
+					<p class="body-copy mt-4">
+						Une autre question ? <a class="link" href="/contact">Écrivez-moi</a>, je réponds sous 48 h ouvrées.
+					</p>
+				</div>
+
+				<div class="border-t border-line">
+					{localFaq.map((item) => (
+						<details class="group border-b border-line py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
+								{item.question}
+								<span class="text-accent transition group-open:rotate-45" aria-hidden="true">+</span>
+							</summary>
+							<p class="mt-3 max-w-prose text-sm leading-6 text-ink-soft">{item.answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<ContactCTA />
+</Layout>

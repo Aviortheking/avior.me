@@ -9,14 +9,34 @@ import PageHeader from 'components/global/PageHeader.astro'
 import ProjectIndex from 'components/global/ProjectIndex.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { getProjects } from 'lib/content'
+import { businessSchema, graph, personSchema, webPageSchema, websiteSchema } from 'data/schema'
+import { site } from 'data/site'
 import { otherProjects } from 'data/other-projects'
 
 const projects = await getProjects()
+
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema('/projets', 'Réalisations web à Nantes · Projets · Avior', 'Sites, applications et API réalisés par Avior, développeur web indépendant à Nantes.'),
+	{
+		'@type': 'ItemList',
+		'@id': `${site.url}/projets#list`,
+		itemListElement: projects.map((project, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			url: `${site.url}/projets/${project.id}`,
+			name: project.data.title
+		}))
+	}
+])
 ---
 
 <Layout
-	title="Projets · Avior"
-	description="Quelques projets : TCGdex, Studiomoto, FI3D, OpenHealth et Dzeio Charts."
+	title="Réalisations web à Nantes · Projets · Avior"
+	description="Sites, applications et API réalisés par Avior, développeur web indépendant à Nantes. Études de cas et projets open source."
+	jsonLd={jsonLd}
 >
 	<Container class="pb-16">
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Projets' }]} />
@@ -24,7 +44,7 @@ const projects = await getProjects()
 		<PageHeader
 			label="Projets"
 			title="Ce que j’ai construit."
-			intro="Le besoin, ce que j’ai fait, ce que ça a changé. Les détails techniques sont là quand ils servent."
+			intro="Le besoin, ce que j’ai fait, ce que ça a changé. Des projets pour des clients à Nantes et ailleurs, avec les détails techniques quand ils servent."
 		/>
 
 		<ProjectIndex projects={projects} />

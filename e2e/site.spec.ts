@@ -11,7 +11,7 @@ test.describe('Accueil', () => {
 		expect(response?.status()).toBe(200)
 
 		await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
-		await expect(page).toHaveTitle(/Avior/)
+		await expect(page).toHaveTitle(/Développeur web indépendant à Nantes/)
 
 		await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
 		await expect(page.getByRole('heading', { level: 1 })).toContainText('Votre projet web')
@@ -23,6 +23,26 @@ test.describe('Accueil', () => {
 
 		await expect(page.getByRole('link', { name: 'Aller au contenu' })).toHaveCount(1)
 		await expect(page.locator('footer').getByRole('link', { name: email })).toBeVisible()
+	})
+
+	test('targets Nantes and exposes the local landing page', async ({ page }) => {
+		await page.goto('/')
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://avior.me/')
+		await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://avior.me/og-image.png')
+		await expect(page.getByRole('link', { name: 'Création de site internet à Nantes', exact: true })).toBeVisible()
+
+		await page.goto('/creation-site-internet-nantes')
+		await expect(page).toHaveTitle('Création de site internet à Nantes · Avior')
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Création de site internet à Nantes.')
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			'https://avior.me/creation-site-internet-nantes'
+		)
+
+		const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent()
+		expect(jsonLd).toContain('ProfessionalService')
+		expect(jsonLd).toContain('FAQPage')
+		expect(jsonLd).toContain('Création de site internet à Nantes')
 	})
 
 	test('shows project cards with their cover image', async ({ page }) => {
@@ -167,6 +187,7 @@ test.describe('Parcours public', () => {
 		const body = await sitemap.text()
 
 		expect(body).toContain('/projets')
+		expect(body).toContain('/creation-site-internet-nantes')
 		if (features.blog) {
 			expect(body).toContain('/blog')
 		} else {

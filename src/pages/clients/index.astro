@@ -6,13 +6,33 @@ import PageHeader from 'components/global/PageHeader.astro'
 import ClientLink from 'components/global/ClientLink.astro'
 import ContactCTA from 'components/global/ContactCTA.astro'
 import { getClients } from 'lib/content'
+import { businessSchema, graph, personSchema, webPageSchema, websiteSchema } from 'data/schema'
+import { site } from 'data/site'
 
 const clients = await getClients()
+
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema('/clients', 'Clients · Avior, développeur web à Nantes', 'Quelques clients de Florian Bouillon (Avior), développeur web à Nantes : le besoin, le travail réalisé et ce que ça a changé.'),
+	{
+		'@type': 'ItemList',
+		'@id': `${site.url}/clients#list`,
+		itemListElement: clients.map((client, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			url: `${site.url}/clients/${client.id}`,
+			name: client.data.title
+		}))
+	}
+])
 ---
 
 <Layout
-	title="Clients · Avior"
-	description="Quelques clients et l’histoire de la collaboration : le besoin, ce que j’ai fait et ce que ça change."
+	title="Clients · Avior, développeur web à Nantes"
+	description="Quelques clients de Florian Bouillon (Avior), développeur web à Nantes : le besoin, le travail réalisé et ce que ça a changé."
+	jsonLd={jsonLd}
 >
 	<Container class="pb-16">
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Clients' }]} />

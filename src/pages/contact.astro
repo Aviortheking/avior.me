@@ -5,12 +5,21 @@ import Breadcrumb from 'components/global/Breadcrumb.astro'
 import PageHeader from 'components/global/PageHeader.astro'
 import { ArrowRight, Phone } from '@lucide/astro'
 import SocialLinks from 'components/global/SocialLinks.astro'
+import { businessSchema, graph, personSchema, webPageSchema, websiteSchema } from 'data/schema'
 import { site } from 'data/site'
+
+const jsonLd = graph([
+	businessSchema,
+	personSchema,
+	websiteSchema,
+	webPageSchema('/contact', 'Contact · Création de site internet à Nantes · Avior', 'Un site à créer ou à refaire à Nantes ? Écrivez-moi. Réponse sous 48 h ouvrées.')
+])
 ---
 
 <Layout
-	title="Contact · Avior"
-	description="Contacter Florian Bouillon (Avior) pour un projet de développement web, une application métier, une API ou de la maintenance."
+	title="Contact · Création de site internet à Nantes · Avior"
+	description="Un site à créer ou à refaire à Nantes ? Écrivez-moi. Réponse sous 48 h ouvrées, devis avant de commencer."
+	jsonLd={jsonLd}
 >
 	<Container>
 		<Breadcrumb items={[{ text: 'Accueil', href: '/' }, { text: 'Contact' }]} />
@@ -18,7 +27,7 @@ import { site } from 'data/site'
 		<PageHeader
 			label="Contact"
 			title="Racontez-moi ce que vous voulez faire."
-			intro="Un site à refaire, un outil qui vous ralentit, une idée encore floue ? Écrivez quelques lignes. Je réponds sous 48 h ouvrées."
+			intro="Un site à refaire, un outil qui vous ralentit, une idée encore floue ? Écrivez quelques lignes. Je réponds sous 48 h ouvrées, depuis Nantes ou à distance."
 		/>
 
 		<div class="grid gap-12 pb-20 lg:grid-cols-[1.1fr_0.9fr]">
@@ -50,7 +59,7 @@ import { site } from 'data/site'
 					</div>
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
 						<p class="text-ink-faint">Intervention</p>
-						<p>{site.serviceArea}</p>
+						<p><a class="link" href="/creation-site-internet-nantes">{site.serviceArea}</a></p>
 					</div>
 					<div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-3">
 						<p class="text-ink-faint">Fuseau</p>

@@ -14,6 +14,7 @@ const projects = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
+			seoTitle: z.string().optional(),
 			category: z.string().optional(),
 			summary: z.string(),
 			outcome: z.string().optional(),

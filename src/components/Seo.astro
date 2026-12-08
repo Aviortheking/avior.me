@@ -30,9 +30,11 @@ const {
 
 const base = Astro.site ?? new URL(site.url)
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, base)
-const imageUrl = image ? new URL(typeof image === 'string' ? image : image.src, base) : undefined
-const imageWidth = image && typeof image !== 'string' ? image.width : undefined
-const imageHeight = image && typeof image !== 'string' ? image.height : undefined
+const defaultImage = new URL(site.ogImage, base)
+const imageUrl = image ? new URL(typeof image === 'string' ? image : image.src, base) : defaultImage
+const imageWidth = image && typeof image !== 'string' ? image.width : site.ogImageWidth
+const imageHeight = image && typeof image !== 'string' ? image.height : site.ogImageHeight
+const imageAltText = imageAlt || 'Avior · Création de site internet à Nantes'
 
 const structuredData = jsonLd
 	? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
@@ -46,7 +48,11 @@ const structuredData = jsonLd
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={site.author} />
+<meta name="geo.region" content="FR-44" />
+<meta name="geo.placename" content={site.city} />
 <link rel="canonical" href={canonicalUrl.href} />
+<link rel="alternate" hreflang="fr" href={canonicalUrl.href} />
+<link rel="alternate" hreflang="x-default" href={canonicalUrl.href} />
 
 {noindex ? (
 	<meta name="robots" content="noindex, nofollow" />
@@ -76,18 +82,19 @@ const structuredData = jsonLd
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl.href} />
 {imageUrl && <meta property="og:image" content={imageUrl.href} />}
-{imageUrl && <meta property="og:image:alt" content={imageAlt} />}
+<meta property="og:image:alt" content={imageAltText} />
 {imageWidth && <meta property="og:image:width" content={imageWidth.toString()} />}
 {imageHeight && <meta property="og:image:height" content={imageHeight.toString()} />}
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 
 <!-- Twitter / X -->
-<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{imageUrl && <meta name="twitter:image" content={imageUrl.href} />}
-{imageUrl && <meta name="twitter:image:alt" content={imageAlt} />}
+<meta name="twitter:url" content={canonicalUrl.href} />
+<meta name="twitter:image" content={imageUrl.href} />
+<meta name="twitter:image:alt" content={imageAltText} />
 
 {structuredData && (
 	<script type="application/ld+json" is:inline set:html={structuredData} />
